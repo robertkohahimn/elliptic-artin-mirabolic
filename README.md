@@ -1,7 +1,8 @@
 # An Affine Mirabolic Fixed-Field Sieve for the Non-CM Elliptic Artin Conjecture
 
 **Author:** Minh Khoa Pham (`Independent researcher`) · **License:** CC BY 4.0  
-**Series Companion:** [`hexagon:2612.05006v1`](https://hexagonmath.org/abs/2612.05006) (Mirabolic Fixed-Field Sieve for Koblitz's Conjecture)
+**Preprint:** [`hexagon:2612.05278v1`](https://hexagonmath.org/abs/2612.05278)  
+**Series Companion:** [`hexagon:2612.05006v1`](https://hexagonmath.org/abs/2612.05006) ([`koblitz-mirabolic-sieve`](https://github.com/robertkohahimn/koblitz-mirabolic-sieve))
 
 ## Headline Results (Pure Dedekind-Zeta ERH — Zero Artin Holomorphy, Zero Symmetric-Power RH)
 1. **Optimal Affine Mirabolic Identity & Exact Mackey Spectral Floor (Theorem 1.1):** On $G_{\ell,1}^{\mathrm{aff}} = \mathbb{F}_\ell^2 \rtimes \mathrm{GL}_2(\mathbb{F}_\ell)$, a four-term pure-Dedekind identity cancels $|G_{\ell,1}^{\mathrm{aff}}|$ and the translation-field term $K_\ell$ identically, collapsing the Chebotarev $\ell^1$-weight from Serre's $\ell^4$ (and GRH+AHC's $\ell^2$) down to $W_1^{\mathrm{opt}}(\ell) = 2\ell + 1 + 2/\ell$. Exact Mackey classification of $\widehat{G_{\ell,1}^{\mathrm{aff}}}$ proves that for every prime $\ell \ge 2$, the spectral excess over the information-theoretic floor $\|\mathbf{1}_{\mathcal{C}_{\ell,1}^{\mathrm{aff}}}\|_{A(G_{\ell,1}^{\mathrm{aff}})}$ equals $4\ell\,\delta_1(\ell) < 4/(\ell - 1) \to 0$ (even against GRH+AHC). A general rank-$r$ six-term identity handles both cyclic and non-cyclic $(\mathbb{Z}/\ell\mathbb{Z})^2$ torsion with weight $W_r^{\mathrm{opt}}(\ell) = 2\ell^r + 2\ell + 1 + (2\ell + 2)/\ell^r$.
