@@ -3,28 +3,29 @@
 
 Pure Lean 4.33.1 formalization (zero external imports, zero `sorry`,
 zero `native_decide`, standard axioms only) of the group-algebraic,
-representation-theoretic (Mackey spectral floor), and exponent-balancing core of:
+representation-theoretic (Mackey Fourier L^1-norm / Bellaiche Littlewood
+complexity), and exponent-balancing core of:
 
   Minh Khoa Pham,
   "An Affine Mirabolic Fixed-Field Sieve for the Non-CM Elliptic Artin Conjecture:
-   Exact Generation for Rank r >= 7, Level of Distribution 1/4, and Full-Density
-   Rank-1 P_2 Indices" (December 2026).
+   Exact Generation for Rank r >= 7, Level of Distribution 1/4, and Rank-1 P_2
+   Indices with the Lang-Trotter Density" (December 2026).
 
 Contents:
-  Part 1. Optimal 4-Term Rank-1 Affine Mirabolic Identity, |G|-Cancellation,
+  Part 1. Four-Term Rank-1 Affine Mirabolic Identity, |G|-Cancellation,
           Pair-Stabilizer Comparison, and Composite 4-Way Weight Factorization.
   Part 2. General Rank-r Affine Mirabolic Identity (all r >= 2), Exact Cardinality,
           Strict Euler-Factor Positivity, and Fixed-Index l-Adic Valuation Criterion.
-  Part 3. Exact Mackey Irrep Classification on G_{l,1}^aff and Spectral Floor
-          Optimality (W_1^opt(l) - ||1_C||_A < 4 / (l - 1) -> 0).
-  Part 4. Exact Rank Thresholds (r >= 7 Exact Asymptotic, r = 1..6 Full-Density
-          P_2 / P_1 Hierarchy, Critical Rank-6 Barrier, and Gupta-Murty Comparison).
+  Part 3. Exact Mackey Irrep Classification on G_{l,1}^aff and Fourier L^1-Norm
+          Comparison (0 < W_1^aff(l) - ||1_C||_A = 4*l*delta_1(l) < 4/(l-1) -> 0).
+  Part 4. Exact Rank Thresholds (r >= 7 Exact Asymptotic, r = 1..6 Predicted-Density
+          P_2 / P_1 Hierarchy, Rank-6 Balancing Equality, and Historical Comparison).
 -/
 
 namespace EllipticArtinMirabolic
 
 /-! ============================================================================
-    PART 1: Optimal Rank-1 Affine Mirabolic Identity & |G|-Cancellation
+    PART 1: Four-Term Rank-1 Affine Mirabolic Identity & |G|-Cancellation
     ============================================================================ -/
 
 /-- Order of GL_2(F_l) as a polynomial in l. -/
@@ -87,7 +88,7 @@ def idInd1 : Profile1 -> Int
   | .k2_zero => 1
   | _        => 0
 
-/-- Theorem 1 (Optimal 4-Term Rank-1 Affine Mirabolic Pointwise Identity):
+/-- Theorem 1 (Four-Term Rank-1 Affine Mirabolic Pointwise Identity):
     Cleared of denominator l*(l - 1), for every prime l and all five profiles:
       l*(l - 1) * 1_C = (l - 1)*F_1 + n_mir - (l - 1) - l^2*(l - 1) * 1_{id}. -/
 theorem affine_mirabolic_rank1_pointwise (l : Int) (p : Profile1) :
@@ -242,7 +243,7 @@ def idIndR : ProfileR -> Int
   | .k2_zero => 1
   | _        => 0
 
-/-- Theorem 8 (General Rank-r Optimal 6-Term Affine Mirabolic Pointwise Identity):
+/-- Theorem 8 (General Rank-r Six-Term Affine Mirabolic Pointwise Identity):
     Fully expanded across all six induced-character terms (cleared of denominator
     L * (l - 1) * |GL_2(F_l)|) for every l, every L = l^r, and all six Frobenius
     profiles (handling both cyclic k=1 and non-cyclic k=2 torsion):
@@ -350,7 +351,7 @@ theorem fixed_index_exact_valuation_criterion (a1 a2 e : Nat) :
 
 
 /-! ============================================================================
-    PART 3: Exact Mackey Classification & Spectral Floor Optimality
+    PART 3: Exact Mackey Classification & Fourier L^1-Norm Comparison
     ============================================================================ -/
 
 /-- Theorem 14 (Exact GL_2(F_l) Irreducible Representation Dimension-Square Sum):
@@ -434,9 +435,9 @@ theorem mackey_spectral_excess_bound (l : Int) (hl : l >= 2) :
   have hpos : 0 < 4 * l * (l - 1) := Int.mul_pos (Int.mul_pos (by omega) (by omega)) (by omega)
   omega
 
-/-- Theorem 20 (Positivity of Spectral Excess for ALL primes l >= 2):
-    Certifies W_1^opt(l) > ||1_{C_{l,1}^aff}||_A for every prime l >= 2. -/
-theorem mackey_universal_floor_ge (l : Int) (hl : l >= 2) :
+/-- Theorem 20 (Strict Positivity of Excess W_1^aff(l) - ||1_C||_A for ALL l >= 2):
+    Certifies W_1^aff(l) > ||1_{C_{l,1}^aff}||_A for every prime l >= 2. -/
+theorem mackey_fourier_excess_pos (l : Int) (hl : l >= 2) :
     0 < spectralExcessNum l := by
   have heq : spectralExcessNum l = 4 * l * (l * l * l - l - 1) := by
     simp only [spectralExcessNum]
@@ -457,7 +458,7 @@ theorem mackey_universal_floor_ge (l : Int) (hl : l >= 2) :
 
 /-- Theorem 21 (Exact Lang-Trotter Asymptotic Rank Threshold r >= 7):
     The Neron-Tate height-tail index exponent 2/(r + 2) lies strictly below the
-    optimal Affine Mirabolic cutoff 1/4 if and only if r >= 7. -/
+    Four-Term Affine Mirabolic cutoff 1/4 if and only if r >= 7. -/
 theorem exact_asymptotic_rank_threshold (r : Nat) :
     2 * 4 < 1 * (r + 2) <-> r >= 7 := by
   omega
@@ -478,43 +479,43 @@ theorem subrange1_erh_error_exponent (r : Nat) :
       ∧ 4 * r + 5 < 2 * (2 * r + 3) := by
   omega
 
-/-- Theorem 24 (Rank-1 Full-Density P_2 Index Threshold):
+/-- Theorem 24 (Rank-1 P_2 Index Threshold with Leading Constant C_{E,P}):
     At r = 1, 3 * (1/4) = 3/4 > 2/3 = 2/(1 + 2), ruling out Omega(I_P(p)) >= 3
-    at 100% full Lang-Trotter density. -/
-theorem rank1_full_density_p2_threshold :
+    on the surviving set of density at least C_{E,P}. -/
+theorem rank1_predicted_density_p2_threshold :
     3 * (1 + 2) > 2 * 4 := by
   omega
 
-/-- Theorem 25 (Rank-2 Full-Density P_2 Index Threshold):
+/-- Theorem 25 (Rank-2 P_2 Index Threshold with Leading Constant C_{E,Gamma}):
     At r = 2, 3 * (1/4) = 3/4 > 1/2 = 2/(2 + 2), ruling out Omega(I_Gamma(p)) >= 3
-    at 100% full Lang-Trotter density (while 2 * (1/4) = 2/(2 + 2) traps semiprimes
-    around x^{1/4}). -/
-theorem rank2_full_density_p2_threshold :
+    on the surviving set of density at least C_{E,Gamma} (while 2 * (1/4) = 2/(2 + 2)
+    traps semiprimes around x^{1/4}). -/
+theorem rank2_predicted_density_p2_threshold :
     3 * (2 + 2) > 2 * 4 ∧ 2 * (2 + 2) = 2 * 4 := by
   omega
 
-/-- Theorem 26 (Ranks r in {3, 4, 5, 6} Full-Density P_1 Index Threshold):
+/-- Theorem 26 (Ranks r in {3, 4, 5, 6} P_1 Index Threshold with Leading Constant C_{E,Gamma}):
     For every r >= 3, 2 * (1/4) = 1/2 > 2/(r + 2), ruling out Omega(I_Gamma(p)) >= 2
-    at 100% full Lang-Trotter density (so I_Gamma(p) = 1 or prime!). -/
-theorem rank3_to_6_full_density_p1_threshold (r : Nat) (hr : r >= 3) :
+    on the surviving set of density at least C_{E,Gamma} (so I_Gamma(p) = 1 or prime). -/
+theorem rank3_to_6_predicted_density_p1_threshold (r : Nat) (hr : r >= 3) :
     2 * (r + 2) > 2 * 4 := by
   omega
 
-/-- Theorem 27 (Critical Rank-6 Spectral-Floor Collision):
-    At r = 6, the height-tail exponent 2/(r + 2) equals the Mackey spectral
-    cutoff 1/4 identically, making r = 7 the sharp pure-ERH exact threshold. -/
-theorem critical_rank6_barrier_equality :
+/-- Theorem 27 (Rank-6 Method-Balancing Equality):
+    At r = 6, the height-tail exponent 2/(r + 2) equals the single-prime cutoff
+    1/4 identically, making r = 7 the exact threshold of this combination of bounds. -/
+theorem rank6_balancing_equality :
     2 * 4 = 1 * (6 + 2) := by
   omega
 
 /-- Theorem 28 (Historical Rank Threshold Comparison):
-    Gupta-Murty 1990 (GRH, theta = 1/10, K_l bridge 1/8):
+    Gupta-Murty 1986 Thm. 3 (GRH, theta = 1/10, K_l bridge 1/8):
       exact 2/(r+2) <= 1/10 <=> r >= 18; pos. dens. 2/(r+2) < 1/8 <=> r >= 15.
     GRH + AHC (MMS88, theta = 1/6, K_l bridge 1/5):
       unbridged exact 2/(r+2) < 1/6 <=> r >= 11;
       bridged exact 2/(r+2) <= 1/6 <=> r >= 10;
       bridged pos. dens. 2/(r+2) < 1/5 <=> r >= 9.
-    Optimal Affine Mirabolic (Pure ERH, theta = 1/4):
+    Four-Term Affine Mirabolic (Pure ERH, theta = 1/4):
       exact 2/(r+2) < 1/4 <=> r >= 7. -/
 theorem gupta_murty_comparison_thresholds (r : Nat) :
     (2 * 10 <= r + 2 <-> r >= 18)
@@ -548,12 +549,12 @@ end EllipticArtinMirabolic
 #print axioms EllipticArtinMirabolic.mackey_infl_l1_closed_form
 #print axioms EllipticArtinMirabolic.mackey_spectral_excess_identity
 #print axioms EllipticArtinMirabolic.mackey_spectral_excess_bound
-#print axioms EllipticArtinMirabolic.mackey_universal_floor_ge
+#print axioms EllipticArtinMirabolic.mackey_fourier_excess_pos
 #print axioms EllipticArtinMirabolic.exact_asymptotic_rank_threshold
 #print axioms EllipticArtinMirabolic.exact_asymptotic_erh_error_exponent
 #print axioms EllipticArtinMirabolic.subrange1_erh_error_exponent
-#print axioms EllipticArtinMirabolic.rank1_full_density_p2_threshold
-#print axioms EllipticArtinMirabolic.rank2_full_density_p2_threshold
-#print axioms EllipticArtinMirabolic.rank3_to_6_full_density_p1_threshold
-#print axioms EllipticArtinMirabolic.critical_rank6_barrier_equality
+#print axioms EllipticArtinMirabolic.rank1_predicted_density_p2_threshold
+#print axioms EllipticArtinMirabolic.rank2_predicted_density_p2_threshold
+#print axioms EllipticArtinMirabolic.rank3_to_6_predicted_density_p1_threshold
+#print axioms EllipticArtinMirabolic.rank6_balancing_equality
 #print axioms EllipticArtinMirabolic.gupta_murty_comparison_thresholds

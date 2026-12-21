@@ -58,8 +58,8 @@
 
 \title[An Affine Mirabolic Fixed-Field Sieve for the Non-CM Elliptic Artin Conjecture]{%
   An Affine Mirabolic Fixed-Field Sieve for the Non-CM Elliptic Artin Conjecture:\\
-  Exact Generation for Rank $r \ge 7$, Level of Distribution $\theta = 1/4$,\\
-  and Full-Density Rank-$1$ $P_2$ Indices}
+  Exact Generation for Rank $r \ge 7$, Level of Distribution $1/4$,\\
+  and Rank-$1$ $P_2$ Indices with the Lang--Trotter Density}
 
 \author{Minh Khoa Pham}
 \address{Independent researcher}
@@ -81,17 +81,18 @@ for its index. The elliptic analogue of Artin's primitive root conjecture,
 formulated by Lang and Trotter (1977), predicts that
 $\pi_{E,\Gamma}(x) \coloneqq \#\{p \le x : p \nmid N_E,\, \bar{\Gamma}_p = E(\FF_p)\}
 \sim C_{E,\Gamma}\Li(x)$ for an explicit Euler-product constant $C_{E,\Gamma} \ge 0$.
-In 1990, Gupta and Murty proved this asymptotic under the Generalized Riemann
-Hypothesis (GRH) for non-CM curves whenever $r \ge 18$ (and assuming in
-addition the Artin Holomorphy Conjecture, AHC, the Cauchy--Schwarz character
+Under the Generalized Riemann Hypothesis (GRH), Gupta and Murty (1986, Theorem~3)
+proved this exact asymptotic for non-CM curves whenever $r \ge 18$, and in 1990
+(Theorem~4 and Section~5) introduced a degree-$\ell^2$ division-point field to
+obtain positive-density generation results in the rank-$7$ range. Assuming in
+addition the Artin Holomorphy Conjecture (AHC), the Cauchy--Schwarz character
 bound reaches $r \ge 11$ unbridged, or $r \ge 10$ exact and $r \ge 9$ positive
-density with a $K_\ell$ bridge); this rank-$18$ GRH barrier has stood unbroken
-for thirty-six years.
+density with a $K_\ell$ bridge.
 
 Assuming \emph{only} the Extended Riemann Hypothesis for Dedekind zeta functions
 of number fields (with zero AHC and zero higher symmetric-power Riemann Hypothesis),
-we break this barrier by introducing an \emph{Optimal Affine Mirabolic Fixed-Field
-Identity} on the Kummer Galois group
+we upgrade the degree-$\ell^2$ division-point field method into an exact
+\emph{Four-Term Affine Mirabolic Fixed-Field Identity} on the Kummer Galois group
 $G_{\ell,r}^{\mathrm{aff}} = (\FF_\ell^2)^r \rtimes \GL_2(\FF_\ell)$ for all
 primes $\ell$ coprime to the Bashmakov--Ribet entanglement level $M_{E,\Gamma}$.
 For rank $r = 1$, our four-term identity expresses $\One_{\ell \mid I_P(p)}$
@@ -100,21 +101,22 @@ $\QQ(Q_\ell)$ (degree $\ell^2$), the mirabolic field $F_\ell = \QQ(P_\ell)$
 (degree $\ell^2 - 1$), $\QQ$, and $K_{\ell,P} = \QQ(E[\ell], \ell^{-1}P)$.
 Because $|G_{\ell,1}^{\mathrm{aff}}|$ cancels identically in the Dedekind
 explicit formula and the translation-field term $K_\ell$ cancels to zero, the
-per-prime Chebotarev $\ell^1$-weight collapses from Serre's $\ell^4$ (and even
-from the GRH+AHC Cauchy--Schwarz weight $\ell^2$) down to
-$W_1^{\mathrm{opt}}(\ell) = 2\ell + 1 + 2/\ell$. By a complete Mackey
-classification of $\widehat{G_{\ell,1}^{\mathrm{aff}}}$ and a Universal Spectral
-Lower Bound Theorem, we prove that
+per-prime Chebotarev $\ell^1$-weight drops from Serre's $\ell^4$ (and from the
+GRH+AHC Cauchy--Schwarz weight $\ell^2$) down to
+$W_1^{\mathrm{aff}}(\ell) = 2\ell + 1 + 2/\ell$. By a complete Mackey
+classification of $\widehat{G_{\ell,1}^{\mathrm{aff}}}$ and Bella\"iche's
+Littlewood complexity (Fourier $\ell^1$-norm) lower bound for permutation
+decompositions, we compute
 \[
   \|\One_{\cC_{\ell,1}^{\mathrm{aff}}}\|_{A(G_{\ell,1}^{\mathrm{aff}})}
   = 2\ell + 1 - \frac{2}{\ell} - \frac{2}{\ell^2}
     - \frac{2(\ell^3 + \ell^2 - 3\ell - 1)}{\ell^2(\ell - 1)^2(\ell + 1)}
-  \qquad (\ell \ge 2),
+  \qquad (\ell \ge 2).
 \]
-so the excess $W_1^{\mathrm{opt}}(\ell) - \|\One_{\cC_{\ell,1}^{\mathrm{aff}}}\|_A
-= 4\ell\,\delta_1(\ell) < 4/(\ell - 1)$ vanishes as $\ell \to \infty$: our
-pure-Dedekind identity attains the exact information-theoretic spectral floor
-even against GRH+AHC.
+Thus $W_1^{\mathrm{aff}}(\ell)$ strictly exceeds the Fourier $\ell^1$-norm by
+the positive excess $4\ell\,\delta_1(\ell) < 4/(\ell - 1)$, which vanishes as
+$\ell \to \infty$, so $W_1^{\mathrm{aff}}(\ell) / \|\One_{\cC_{\ell,1}^{\mathrm{aff}}}\|_A
+= 1 + O(\ell^{-2}) \to 1$.
 
 Combining this identity, a general rank-$r$ affine mirabolic identity with exact
 handling of non-cyclic $(\ZZ/\ell\ZZ)^2$ torsion, Deuring cyclic induction at
@@ -132,20 +134,26 @@ under pure Dedekind-zeta ERH alone:
     = C_{E,\Gamma}\Li(x)
       + O_{E,\Gamma}\!\left(\frac{x}{(\log x)^{r+1}\log\log x}\right),
   \]
-  smashing Gupta--Murty's $r \ge 18$ by eleven ranks and surpassing even bridged
-  GRH+AHC ($r \ge 10$ exact, $r \ge 9$ positive density) without AHC, together
-  with the analogous exact asymptotic for every fixed index $I_\Gamma(p) = m \ge 1$;
-  \item \emph{Full-density near-primitive index hierarchy for $1 \le r \le 6$:}
-  whenever $C_{E,\Gamma} > 0$, at $100\%$ full Lang--Trotter density
-  $(C_{E,\Gamma} - o(1))\Li(x)$ one has $\Omega(I_P(p)) \le 2$ ($P_2$) for
-  $r = 1$ (smashing classical GRH $P_6$ and GRH+AHC $P_3$), $\Omega(I_\Gamma(p)) \le 2$
-  for $r = 2$, and $\Omega(I_\Gamma(p)) \le 1$ ($P_1$: exact generation or prime
-  index) for every $r \in \{3, 4, 5, 6\}$, together with a sharp barrier analysis
-  at the critical rank $r = 6$;
+  lowering the exact asymptotic threshold from Gupta--Murty's (1986, Theorem~3)
+  $r \ge 18$ (and surpassing bridged GRH+AHC $r \ge 10$ without AHC) and
+  upgrading the positive-density rank-$7$ range of Gupta--Murty (1990,
+  Theorem~4 and Section~5) to the exact asymptotic, together with the analogous
+  exact asymptotic for every fixed index $I_\Gamma(p) = m \ge 1$;
+  \item \emph{Near-primitive index hierarchy for $1 \le r \le 6$ with leading
+  constant $C_{E,\Gamma}$:} whenever $C_{E,\Gamma} > 0$, we obtain lower bounds
+  with the predicted Lang--Trotter primitive-point density $C_{E,\Gamma}$ as
+  leading constant, i.e.\ at least $(C_{E,\Gamma} - o(1))\Li(x)$ primes $p \le x$
+  satisfying $\Omega(I_P(p)) \le 2$ ($P_2$) for $r = 1$ (improving classical
+  GRH $P_6$ and bridged GRH+AHC $P_3$), $\Omega(I_\Gamma(p)) \le 2$ for $r = 2$,
+  and $\Omega(I_\Gamma(p)) \le 1$ ($P_1$: exact generation or prime index) for
+  every $r \in \{3, 4, 5, 6\}$, together with an analysis of why $r = 6$ is the
+  balancing threshold of the present proof;
   \item \emph{Explicit entanglement and positivity criterion:} an exact criterion
-  characterizing $C_{E,\Gamma} > 0$ at the Bashmakov--Ribet level $M_{E,\Gamma}$.
+  characterizing $C_{E,\Gamma} > 0$ at the Bashmakov--Ribet level $M_{E,\Gamma}$,
+  complementing the local-imprimitivity framework of Jones, Pappalardi, and
+  Stevenhagen (2026).
 \end{enumerate}
-All identities, Mackey spectral norms, $35$-digit certified zeta-accelerated
+All identities, Mackey Fourier norms, $35$-digit certified zeta-accelerated
 Euler products, and concrete non-CM computations (\texttt{37a1}, \texttt{389a1},
 \texttt{5077a1}) are verified by a deterministic standard-library Python suite
 ($49{,}279$ checks, $0$ failures) and formally machine-checked in standalone
@@ -245,16 +253,21 @@ complex-multiplication dichotomy:
   cutoff with the N\'eron--Tate height pigeonhole tail
   $\#\{p \le x : |\bar{\Gamma}_p| \le Y\} \ll_\Gamma Y^{1 + 2/r}/\log x$
   (forcing $I_\Gamma(p) \ll x^{2/(r+2) + \varepsilon}$ outside a negligible set
-  of primes), Gupta and Murty~\cite{GuptaMurty1990} proved the exact
-  Lang--Trotter asymptotic~\eqref{eq:LT-conj} for non-CM curves under GRH
-  whenever $2/(r+2) \le 1/10$, i.e.\
+  of primes), Gupta and Murty~\cite[Theorem~3]{GuptaMurty1986} already proved
+  the exact Lang--Trotter asymptotic~\eqref{eq:LT-conj} for non-CM curves under
+  GRH whenever $2/(r+2) \le 1/10$, i.e.\
   \[
-    r \ge 18
+    r \ge 18.
   \]
-  (with positive lower density down to $r \ge 15$ by bridging up to Serre's
-  $x^{1/8}$ cutoff for $\ell \mid \#E(\FF_p)$). Even assuming the unproved
-  Artin Holomorphy Conjecture (AHC) alongside GRH, the Cauchy--Schwarz character
-  bound of Murty--Murty--Saradha~\cite{MurtyMurtySaradha1988} replaces
+  Subsequently, in~\cite[Theorem~4 and Section~5]{GuptaMurty1990}, Gupta and
+  Murty introduced the degree-$\ell^2$ division-point field $\QQ(Q_\ell)$ for a
+  single $\ell$-division point $Q_\ell \in \ell^{-1}P$, using a one-sided
+  upper-bound argument to obtain stronger \emph{positive-density} generation
+  results already in the rank-$7$ range under GRH (without establishing the
+  exact asymptotic constant $C_{E,\Gamma}$ or composite level of distribution).
+  If one assumes the unproved Artin Holomorphy Conjecture (AHC) alongside GRH,
+  the Cauchy--Schwarz character bound of
+  Murty--Murty--Saradha~\cite{MurtyMurtySaradha1988} replaces
   $|\cC_{\ell,1}^{\mathrm{aff}}| \asymp \ell^4$ by
   $|\cC_{\ell,1}^{\mathrm{aff}}|^{1/2} \asymp \ell^2$, giving $z = x^{1/6}$ and
   unbridged exact generation for $r \ge 11$ (with rank-$1$ bound $P_4$, since
@@ -262,22 +275,31 @@ complex-multiplication dichotomy:
   Murty--Murty--Saradha's $K_\ell$ cutoff $\theta_{K_\ell} = 1/5$ for
   $\ell \mid \#E(\FF_p)$, GRH+AHC reaches exact generation for $r \ge 10$,
   positive lower density for $r \ge 9$, and rank-$1$ bound $P_3$.
-  For thirty-six years since~\cite{GuptaMurty1990}, the GRH-only non-CM rank
-  threshold $r \ge 18$ has remained completely untouched. (By contrast, the
-  necessary condition that $E(\FF_p)$ be cyclic---Serre's cyclicity
-  problem~\cite{Serre1977}, refined under GRH by
+  (The sharper Fourier $\ell^1$-norm governing Chebotarev error terms under
+  GRH+AHC is Bella\"iche's Littlewood complexity~\cite{Bellaiche2016}. By
+  contrast, the necessary condition that $E(\FF_p)$ be cyclic---Serre's
+  cyclicity problem~\cite{Serre1977}, refined under GRH by
   Cojocaru--Murty~\cite{CojocaruMurty2004}---and almost-prime reductions of
   $\#E(\FF_p)$~\cite{Cojocaru2005,Pham2026Koblitz} depend only on the division
-  fields $K_\ell = \QQ(E[\ell])$ rather than the Kummer extensions $K_{\ell,\Gamma}$.)
+  fields $K_\ell = \QQ(E[\ell])$ rather than the Kummer extensions $K_{\ell,\Gamma}$,
+  while the vanishing of $C_{E,P}$ via local imprimitivity has been systematically
+  classified by Jones, Pappalardi, and Stevenhagen~\cite{JonesPappalardiStevenhagen2026}.)
 \end{itemize}
 
-The purpose of this paper is to smash both the GRH-only record $r \ge 18$ and
-the bridged GRH+AHC threshold $r \ge 10$ \emph{without} AHC and \emph{without} any
-higher-rank automorphic Riemann Hypothesis, proving the exact Lang--Trotter
-asymptotic for every non-CM elliptic curve and every rank $r \ge 7$ under the
-Extended Riemann Hypothesis for Dedekind zeta functions alone---and simultaneously
-proving world-record $100\%$ full-density near-primitive index bounds ($P_2$ for
-rank $1$ and $2$; $P_1$ for ranks $3, 4, 5, 6$).
+The purpose of this paper is to upgrade the degree-$\ell^2$ division-point
+field method of~\cite[Section~5]{GuptaMurty1990} into an \emph{exact}
+signed permutation-character identity on $G_{\ell,r}^{\mathrm{aff}}$ under
+pure Dedekind-zeta ERH alone (with zero AHC and zero higher-rank automorphic
+Riemann Hypothesis). This yields composite level of distribution $\theta = 1/4$
+for $\{I_P(p)\}$, lowers the exact Lang--Trotter asymptotic threshold from
+Gupta--Murty's~\cite[Theorem~3]{GuptaMurty1986} $r \ge 18$ (and bridged GRH+AHC
+$r \ge 10$) down to $r \ge 7$---upgrading the positive-density rank-$7$ range
+of~\cite[Theorem~4 and Section~5]{GuptaMurty1990} to the exact asymptotic
+$C_{E,\Gamma}\Li(x) + O_{E,\Gamma}(x/((\log x)^{r+1}\log\log x))$ and extending
+it to every fixed index $m \ge 1$---and establishes lower bounds with the
+predicted Lang--Trotter primitive-point density $C_{E,\Gamma}$ as leading
+constant for near-primitive indices in low ranks ($P_2$ for $r \in \{1, 2\}$;
+$P_1$ for $r \in \{3, 4, 5, 6\}$).
 
 \subsection{Pure Dedekind-Zeta Hypothesis Discipline}
 Throughout this paper, every conditional result rests exclusively on the
@@ -339,18 +361,19 @@ of order $|B_\ell| = \ell(\ell - 1)^2$, and define the unentangled local density
 \end{equation}
 
 Our first main theorem establishes the exact permutation-character identities on
-$G_{\ell,r}^{\mathrm{aff}}$ and proves that our rank-$1$ identity attains the
-exact information-theoretic Mackey spectral floor.
+$G_{\ell,r}^{\mathrm{aff}}$ and compares the Chebotarev $\ell^1$-weight of the
+rank-$1$ identity against Bella\"iche's Fourier $\ell^1$-norm (Littlewood
+complexity) lower bound.
 
-\begin{theorem}[Optimal Affine Mirabolic Fixed-Field Identity and Exact Mackey Spectral Floor]\label{thm:identity}
+\begin{theorem}[Affine Mirabolic Fixed-Field Identities and Mackey Fourier Norm Comparison]\label{thm:identity}
 Let $E/\QQ$ be a non-CM elliptic curve of conductor $N_E$, and let
 $\Gamma = \langle P_1, \dots, P_r \rangle \le E(\QQ)$ be a free abelian subgroup
 of rank $r \ge 1$ with Kummer entanglement level $M_{E,\Gamma}$. Let
 $\ell \nmid M_{E,\Gamma}$ be prime.
 \begin{enumerate}[label=\textup{(\alph*)}]
-  \item \textup{(Optimal Rank-$1$ Four-Term Identity)} Suppose $r = 1$ with
+  \item \textup{(Rank-$1$ Four-Term Affine Mirabolic Identity)} Suppose $r = 1$ with
   $\Gamma = \langle P \rangle$. Then for every prime $p \nmid \ell N_E$,
-  \begin{equation}\label{eq:opt-rank1}
+  \begin{equation}\label{eq:aff-rank1}
     \One_{\ell \mid I_P(p)}
     = \frac{1}{\ell}\, n_1(p; \QQ(Q_\ell))
       + \frac{1}{\ell(\ell - 1)}\, n_1(p; F_\ell)
@@ -360,15 +383,15 @@ $\ell \nmid M_{E,\Gamma}$ be prime.
   The sum of coefficients equals $\delta_1(\ell) = \frac{\ell^3 - \ell - 1}{\ell^2(\ell - 1)^2(\ell + 1)}$,
   and the exact Chebotarev $\ell^1$-weight (sum of $|c_L| \cdot [L : \QQ]$)
   cancels $|G_{\ell,1}^{\mathrm{aff}}|$ identically and equals
-  \begin{equation}\label{eq:W1-opt}
-    W_1^{\mathrm{opt}}(\ell)
+  \begin{equation}\label{eq:W1-aff}
+    W_1^{\mathrm{aff}}(\ell)
     \coloneqq \frac{\ell^2}{\ell} + \frac{\ell^2 - 1}{\ell(\ell - 1)} + \frac{1}{\ell} + \ell
     = 2\ell + 1 + \frac{2}{\ell}.
   \end{equation}
 
   \item \textup{(General Rank-$r$ Six-Term Identity)} For any $r \ge 2$ and every
   prime $p \nmid \ell N_E$,
-  \begin{equation}\label{eq:opt-rankr}
+  \begin{equation}\label{eq:aff-rankr}
   \begin{aligned}
     \One_{\ell \mid I_\Gamma(p)}
     &= \frac{1}{\ell^r}\, n_1(p; E_{\ell,\Gamma})
@@ -382,20 +405,22 @@ $\ell \nmid M_{E,\Gamma}$ be prime.
   accounting simultaneously for both cyclic ($E(\FF_p)[\ell] \cong \ZZ/\ell\ZZ$)
   and non-cyclic ($E(\FF_p)[\ell] \cong (\ZZ/\ell\ZZ)^2$) torsion. Its
   coefficient sum equals $\delta_r(\ell)$, and its exact Chebotarev $\ell^1$-weight is
-  \begin{equation}\label{eq:Wr-opt}
-    W_r^{\mathrm{opt}}(\ell)
+  \begin{equation}\label{eq:Wr-aff}
+    W_r^{\mathrm{aff}}(\ell)
     = 2\ell^r + 2\ell + 1 + \frac{2\ell + 2}{\ell^r}.
   \end{equation}
 
-  \item \textup{(Universal Spectral Lower Bound and Exact Mackey Optimality)}
+  \item \textup{(Fourier $\ell^1$-Norm Lower Bound and Asymptotic Comparison)}
   For any finite group $G$ and class function $\varphi : G \to \CC$, every
   signed permutation-character decomposition
   $\varphi = \sum_{H \le G} c_H \Ind_H^G(1)$ satisfies
   \begin{equation}\label{eq:spec-lb}
     \sum_{H \le G} |c_H|\,[G : H]
     \;\ge\; \|\widehat{\varphi}\|_{A(G)}
-    \;\coloneqq\; \sum_{\chi \in \widehat{G}} |\langle \varphi, \chi \rangle_G|\,\dim(\chi).
+    \;\coloneqq\; \sum_{\chi \in \widehat{G}} |\langle \varphi, \chi \rangle_G|\,\dim(\chi),
   \end{equation}
+  where $\|\widehat{\varphi}\|_{A(G)}$ is Bella\"iche's Littlewood complexity
+  (Fourier $\ell^1$-norm)~\cite{Bellaiche2016}.
   For $G = G_{\ell,1}^{\mathrm{aff}}$ and \emph{every} prime $\ell \ge 2$, the
   exact Fourier $\ell^1$-norm of $\One_{\cC_{\ell,1}^{\mathrm{aff}}}$ equals
   \begin{equation}\label{eq:mackey-exact}
@@ -405,36 +430,41 @@ $\ell \nmid M_{E,\Gamma}$ be prime.
     \qquad (\ell \ge 2),
   \end{equation}
   which reduces at $\ell = 2$ to $\|\One_{\cC_{2,1}^{\mathrm{aff}}}\|_{A(S_4)} = 8/3$.
-  Consequently, the spectral excess of~\eqref{eq:opt-rank1} satisfies the exact
-  identity
+  Consequently, $W_1^{\mathrm{aff}}(\ell)$ strictly exceeds
+  $\|\One_{\cC_{\ell,1}^{\mathrm{aff}}}\|_{A(G_{\ell,1}^{\mathrm{aff}})}$
+  for every prime $\ell \ge 2$, with exact positive excess
   \begin{equation}\label{eq:spec-excess}
-    W_1^{\mathrm{opt}}(\ell) - \|\One_{\cC_{\ell,1}^{\mathrm{aff}}}\|_{A(G_{\ell,1}^{\mathrm{aff}})}
+    W_1^{\mathrm{aff}}(\ell) - \|\One_{\cC_{\ell,1}^{\mathrm{aff}}}\|_{A(G_{\ell,1}^{\mathrm{aff}})}
     = \frac{4(\ell^3 - \ell - 1)}{\ell(\ell - 1)^2(\ell + 1)}
     = 4\ell\,\delta_1(\ell)
     < \frac{4}{\ell - 1}
     \qquad (\ell \ge 2),
   \end{equation}
-  so $W_1^{\mathrm{opt}}(\ell) / \|\One_{\cC_{\ell,1}^{\mathrm{aff}}}\|_{A(G_{\ell,1}^{\mathrm{aff}})}
-  = 1 + O(\ell^{-2})$ and $W_1^{\mathrm{opt}}(\ell) - \|\One_{\cC_{\ell,1}^{\mathrm{aff}}}\|_A \to 0$
-  as $\ell \to \infty$.
+  so $W_1^{\mathrm{aff}}(\ell) / \|\One_{\cC_{\ell,1}^{\mathrm{aff}}}\|_{A(G_{\ell,1}^{\mathrm{aff}})}
+  = 1 + O(\ell^{-2}) \to 1$ and $W_1^{\mathrm{aff}}(\ell) - \|\One_{\cC_{\ell,1}^{\mathrm{aff}}}\|_A \to 0$
+  as $\ell \to \infty$ (asymptotically matching the Fourier $\ell^1$-norm lower
+  bound without claiming exact equality or minimality at any fixed prime $\ell$).
 \end{enumerate}
 \end{theorem}
 
-\begin{remark}[Why~\eqref{eq:opt-rank1} beats both Serre and GRH+AHC]\label{rem:beat-ahc}
+\begin{remark}[Why~\eqref{eq:aff-rank1} improves upon Serre and GRH+AHC Cauchy--Schwarz]\label{rem:beat-ahc}
 On $G_{\ell,1}^{\mathrm{aff}}$, the bad set $\cC_{\ell,1}^{\mathrm{aff}}$ has
 size $\asymp \ell^4$. Serre's classical Dedekind bound yields weight $\ell^4$;
 Murty--Murty--Saradha's GRH+AHC bound~\cite{MurtyMurtySaradha1988} expands in
-irreducible characters and applies Cauchy--Schwarz, bounding the spectral
+irreducible characters and applies Cauchy--Schwarz, bounding the Fourier
 $\ell^1$-norm by $|\cC_{\ell,1}^{\mathrm{aff}}|^{1/2} \asymp \ell^2$. Even a
 natural three-term pair-stabilizer identity using $\QQ(Q_\ell, Q_\ell')$
 (Section~\ref{sec:pair-comp}) only reaches weight $2\ell^2 + 2\ell + 1 \asymp \ell^2$.
-Identity~\eqref{eq:opt-rank1} exploits the exact cancellation of the translation-field
-character $\Ind_T^G(1)$ ($K_\ell$) between $\frac{1}{\ell}\One_{\det(g-I)=0}$
-and $\One_{g = I}$, collapsing the weight by a further factor of $\ell$ all the
-way down to the exact Mackey spectral floor $2\ell + 1 + O(\ell^{-1})$.
+Identity~\eqref{eq:aff-rank1} builds on the degree-$\ell^2$ division-point
+field $\QQ(Q_\ell)$ already used in~\cite[Section~5]{GuptaMurty1990} and
+exploits the exact cancellation of the translation-field character
+$\Ind_T^G(1)$ ($K_\ell$) between $\frac{1}{\ell}\One_{\det(g-I)=0}$ and
+$\One_{g = I}$, reducing the weight by a further factor of $\ell$ to
+$2\ell + 1 + 2/\ell$, which asymptotically matches Bella\"iche's Fourier
+$\ell^1$-norm~\eqref{eq:mackey-exact}.
 \end{remark}
 
-Our second main theorem upgrades~\eqref{eq:opt-rank1}--\eqref{eq:opt-rankr} to
+Our second main theorem upgrades~\eqref{eq:aff-rank1}--\eqref{eq:aff-rankr} to
 arbitrary composite squarefree moduli with full entanglement handling, proving
 level of distribution $\theta = 1/4$ for the rank-$1$ index sequence
 $\{I_P(p)\}_{p \le x}$.
@@ -474,7 +504,7 @@ conductor $N_E$.
     \Bigl|\#\bigl\{p \le x : p \nmid d' M_{E,\Gamma} N_E,\;
       \Frob_p|_{K_{M_{E,\Gamma},\Gamma}} \in \cS,\; d' \mid I_\Gamma(p)\bigr\}
       - \frac{|\cS|}{|G_{M_{E,\Gamma},\Gamma}|}\Bigl(\prod_{\ell \mid d'} \delta_r(\ell)\Bigr)\Li(x)\Bigr| \\
-    \ll_{E,\Gamma} \Bigl(\prod_{\ell \mid d'} W_r^{\mathrm{opt}}(\ell)\Bigr)
+    \ll_{E,\Gamma} \Bigl(\prod_{\ell \mid d'} W_r^{\mathrm{aff}}(\ell)\Bigr)
       x^{1/2}\log(d' N_E x).
   \end{aligned}
   \end{equation}
@@ -482,11 +512,13 @@ conductor $N_E$.
 \end{theorem}
 
 Combining Theorem~\ref{thm:level} with a multi-rank prime-elimination split and
-the N\'eron--Tate quadratic height pigeonhole bound smashes the $36$-year-old
-Gupta--Murty rank-$18$ record all the way down to $r \ge 7$---even surpassing the
-GRH+AHC threshold $r \ge 11$ without AHC---with a sharp logarithmic-power error
-term, and simultaneously resolves the fixed-index Lang--Trotter problem for every
-fixed index $m \ge 1$.
+the N\'eron--Tate quadratic height pigeonhole bound lowers the exact
+Lang--Trotter asymptotic threshold from Gupta--Murty's~\cite[Theorem~3]{GuptaMurty1986}
+$r \ge 18$ (and bridged GRH+AHC $r \ge 10$) down to $r \ge 7$ without AHC,
+upgrading the positive-density rank-$7$ range of~\cite[Theorem~4 and Section~5]{GuptaMurty1990}
+to the exact asymptotic with a sharp logarithmic-power error term, and
+simultaneously resolves the fixed-index Lang--Trotter problem for every fixed
+index $m \ge 1$.
 
 \begin{theorem}[Exact Non-CM Lang--Trotter Asymptotic for All Ranks $r \ge 7$]\label{thm:exact-r7}
 Assume Hypothesis~\ref{hyp:ERH}. Let $E/\QQ$ be a non-CM elliptic curve and let
@@ -519,18 +551,20 @@ $\Gamma \le E(\QQ)$ be a free abelian subgroup of rank $r \ge 7$.
 \end{theorem}
 
 For the low-rank regime $1 \le r \le 6$ (including the classical single-point
-Lang--Trotter problem $r = 1$), the same $x^{1/4}$ cutoff yields a sharp
-hierarchy of \emph{$100\%$ full-density} near-primitive index bounds, where
-$\Omega(n)$ denotes the number of prime factors of $n$ counted with multiplicity
-(with $\Omega(1) = 0$).
+Lang--Trotter problem $r = 1$), the same $x^{1/4}$ cutoff yields a hierarchy
+of near-primitive index lower bounds having the \emph{predicted Lang--Trotter
+primitive-point density $C_{E,\Gamma}$} as leading constant (that is, at least
+$(C_{E,\Gamma} - o(1))\Li(x)$ primes $p \le x$, not density $1$ among all
+primes), where $\Omega(n)$ denotes the number of prime factors of $n$ counted
+with multiplicity (with $\Omega(1) = 0$).
 
-\begin{theorem}[Full-Density Near-Primitive Index Hierarchy for $1 \le r \le 6$]\label{thm:low-rank}
+\begin{theorem}[Near-Primitive Index Hierarchy for $1 \le r \le 6$ with Leading Constant $C_{E,\Gamma}$]\label{thm:low-rank}
 Assume Hypothesis~\ref{hyp:ERH}. Let $E/\QQ$ be a non-CM elliptic curve and let
 $\Gamma \le E(\QQ)$ be a free abelian subgroup of rank $r \in \{1, 2, 3, 4, 5, 6\}$.
 For every $x \ge 3$, let $P^-(n)$ denote the least prime factor of $n > 1$
 (with $P^-(1) = \infty$).
 \begin{enumerate}[label=\textup{(\alph*)}]
-  \item \textup{(Classical Single-Point Rank $r = 1$: Full-Density $P_2$)}
+  \item \textup{(Classical Single-Point Rank $r = 1$: $P_2$ with Leading Constant $C_{E,P}$)}
   For $\Gamma = \langle P \rangle$,
   \begin{equation}\label{eq:r1-P2}
     \begin{aligned}
@@ -542,9 +576,10 @@ For every $x \ge 3$, let $P^-(n)$ denote the least prime factor of $n > 1$
   \end{equation}
   In particular, whenever $C_{E,P} > 0$, the reduction index
   $[E(\FF_p) : \langle \bar{P} \rangle]$ has at most two prime factors (counted
-  with multiplicity) at $100\%$ full Lang--Trotter density.
+  with multiplicity) for a set of primes of lower density at least the predicted
+  Lang--Trotter primitive-point density $C_{E,P}$.
 
-  \item \textup{(Rank $r = 2$: Full-Density $P_2$ with Narrow Semiprime Band)}
+  \item \textup{(Rank $r = 2$: $P_2$ with Narrow Semiprime Band and Leading Constant $C_{E,\Gamma}$)}
   For $r = 2$,
   \begin{equation}\label{eq:r2-P2}
     \begin{aligned}
@@ -560,7 +595,7 @@ For every $x \ge 3$, let $P^-(n)$ denote the least prime factor of $n > 1$
   as $I_\Gamma(p) = \ell_1\ell_2$ with both primes trapped in the narrow band
   $x^{1/4}(\log x)^{-2} < \ell_1 \le \ell_2 < 2 x^{1/4}(\log x)^4$.
 
-  \item \textup{(Ranks $r \in \{3, 4, 5, 6\}$: Full-Density $P_1$)}
+  \item \textup{(Ranks $r \in \{3, 4, 5, 6\}$: $P_1$ with Leading Constant $C_{E,\Gamma}$)}
   For every $r \in \{3, 4, 5, 6\}$,
   \begin{equation}\label{eq:r36-P1}
     \begin{aligned}
@@ -571,11 +606,13 @@ For every $x \ge 3$, let $P^-(n)$ denote the least prime factor of $n > 1$
         - O_{E,\Gamma}\!\left(\frac{x}{(\log x)^{r+1} \log\log x}\right).
     \end{aligned}
   \end{equation}
-  Thus, at $100\%$ full Lang--Trotter density, either $\bar{\Gamma}_p = E(\FF_p)$
-  holds exactly or $[E(\FF_p) : \bar{\Gamma}_p]$ is a single prime $\ell$
-  satisfying $x^{1/4}(\log x)^{-(r+2)/2} < \ell < 2 x^{\frac{2}{r+2}}(\log x)^r$
-  (which at the critical rank $r = 6$ traps every prime index in the narrow band
-  $x^{1/4}(\log x)^{-4} < \ell < 2 x^{1/4}(\log x)^6$).
+  Thus, for a set of primes of lower density at least the predicted
+  Lang--Trotter primitive-point density $C_{E,\Gamma}$, either
+  $\bar{\Gamma}_p = E(\FF_p)$ holds exactly or $[E(\FF_p) : \bar{\Gamma}_p]$ is
+  a single prime $\ell$ satisfying
+  $x^{1/4}(\log x)^{-(r+2)/2} < \ell < 2 x^{\frac{2}{r+2}}(\log x)^r$
+  (which at the threshold rank $r = 6$ traps every prime index in the narrow
+  band $x^{1/4}(\log x)^{-4} < \ell < 2 x^{1/4}(\log x)^6$).
 \end{enumerate}
 \end{theorem}
 
@@ -624,9 +661,12 @@ subgroup of rank $r \ge 1$.
 \end{enumerate}
 \end{theorem}
 
-Table~\ref{tab:history} summarizes how our Optimal Affine Mirabolic Fixed-Field
-Sieve advances the non-CM elliptic Artin problem relative to classical GRH,
-GRH+AHC, and the intermediate pair-stabilizer + mirabolic-bridge baseline.
+Table~\ref{tab:history} summarizes the historical comparison for the non-CM
+elliptic Artin problem, distinguishing Gupta--Murty's 1986 exact asymptotic
+($r \ge 18$), their 1990 degree-$\ell^2$ division-point field method yielding
+positive-density generation in the rank-$7$ range, GRH+AHC Cauchy--Schwarz
+bounds, the pair-stabilizer baseline, and the present four-term Affine
+Mirabolic Fixed-Field Sieve.
 
 \begin{table}[htbp]
 \centering
@@ -634,13 +674,14 @@ GRH+AHC, and the intermediate pair-stabilizer + mirabolic-bridge baseline.
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
-Method / Reference & Hypotheses & $W_1(\ell)$ & Level $\theta$ & Exact Asymp. & Pos.\ Dens. & Rank-$1$ $P_k$ \\
+Method / Reference & Hypotheses & $W_1(\ell)$ & Level $\theta$ & Exact Asymp. & Pos.\ Dens. & Rank-$1$ $P_k$ (const.\ $C_{E,P}$) \\
 \midrule
-Gupta--Murty (1990)~\cite{GuptaMurty1990} & GRH & $\asymp \ell^4$ & $1/10$ & $r \ge 18$ & $r \ge 15$ & $P_6$ \\
+Gupta--Murty (1986, Thm.~3)~\cite{GuptaMurty1986} & GRH & $\asymp \ell^4$ & $1/10$ & $r \ge 18$ & $r \ge 15$ & $P_6$ \\
+Gupta--Murty (1990, Thm.~4, \S5)~\cite{GuptaMurty1990} & GRH & one-sided $\QQ(Q_\ell)$ & --- & --- & $r \ge 7$ range & --- \\
 MMS88 (unbridged)~\cite{MurtyMurtySaradha1988} & GRH + \textbf{AHC} & $\asymp \ell^2$ & $1/6$ & $r \ge 11$ & $r \ge 11$ & $P_4$ \\
 MMS88 (with $K_\ell$ bridge)~\cite{MurtyMurtySaradha1988} & GRH + \textbf{AHC} & $\asymp \ell^2$ & $1/6$ & $r \ge 10$ & $r \ge 9$ & $P_3$ \\
-Pair-Stabilizer + Bridge (\S\ref{sec:pair-comp}) & Pure ERH & $2\ell^2 + 2\ell + 1$ & $1/6$ & $r \ge 10$ & $r \ge 7$ & $P_3$ ($P_2$ at $71.2\%$) \\
-\textbf{Optimal Affine Mirabolic (this paper)} & \textbf{Pure ERH} & $\mathbf{2\ell + 1 + 2/\ell}$ & $\mathbf{1/4}$ & $\mathbf{r \ge 7}$ & $\mathbf{r \ge 7}$ & $\mathbf{P_2}$ \textbf{($100\%$ dens.)} \\
+Pair-Stabilizer + Bridge (\S\ref{sec:pair-comp}) & Pure ERH & $2\ell^2 + 2\ell + 1$ & $1/6$ & $r \ge 10$ & $r \ge 7$ & $P_3$ ($P_2$, const.\ $0.712\,C_{E,P}$) \\
+\textbf{Four-Term Affine Mirabolic (this paper)} & \textbf{Pure ERH} & $\mathbf{2\ell + 1 + 2/\ell}$ & $\mathbf{1/4}$ & $\mathbf{r \ge 7}$ & $\mathbf{r \ge 7}$ & $\mathbf{P_2}$ \textbf{(const.\ $C_{E,P}$)} \\
 \bottomrule
 \end{tabular}%
 }
@@ -664,24 +705,28 @@ non-reductive affine group $(\FF_\ell^2)^r \rtimes \GL_2(\FF_\ell)$.
 In Section~\ref{sec:identities}, we prove the exact Kummer-cohomological
 characterization of $\ell \mid I_\Gamma(p)$ (handling both cyclic and non-cyclic
 torsion), the $\ell$-adic valuation criterion for fixed indices $m \ge 1$, the
-Optimal Rank-$1$ Four-Term Identity~\eqref{eq:opt-rank1}, the General Rank-$r$
-Six-Term Identity~\eqref{eq:opt-rankr}, the comparison with the pair-stabilizer
+Rank-$1$ Four-Term Identity~\eqref{eq:aff-rank1}, the General Rank-$r$
+Six-Term Identity~\eqref{eq:aff-rankr}, the comparison with the pair-stabilizer
 identity, and the composite $4$-way multiplicative factorization.
-Section~\ref{sec:mackey} proves the Universal Spectral Lower Bound Theorem and
+Section~\ref{sec:mackey} proves the Fourier $\ell^1$-norm lower bound
+(following Bella\"iche's Littlewood complexity~\cite{Bellaiche2016}) and
 carries out the complete Mackey classification of $\widehat{G_{\ell,1}^{\mathrm{aff}}}$
-to establish the exact Fourier $\ell^1$-norm~\eqref{eq:mackey-exact} and
-vanishing spectral excess~\eqref{eq:spec-excess}. Section~\ref{sec:entanglement}
+to compute the exact Fourier $\ell^1$-norm~\eqref{eq:mackey-exact} and positive
+vanishing excess~\eqref{eq:spec-excess}. Section~\ref{sec:entanglement}
 proves Theorem~\ref{thm:entanglement} (profinite Bashmakov--Ribet entanglement
-and positivity of $C_{E,\Gamma}$), the Hensel root-discriminant bound, the
-pure-ERH explicit formula for cyclic Hecke $L$-functions, Deuring cyclic
-induction, and Theorem~\ref{thm:level} (level of distribution $\theta = 1/4$).
-Section~\ref{sec:asymptotic} establishes the N\'eron--Tate quadratic height
-pigeonhole bound and proves Theorem~\ref{thm:exact-r7} ($r \ge 7$ exact
-asymptotic and fixed-index asymptotic). Section~\ref{sec:low-rank} proves
-Theorem~\ref{thm:low-rank} (low-rank $P_2$ and $P_1$ hierarchy) and analyzes the
-critical rank-$6$ barrier. Finally, Section~\ref{sec:verification} presents
-empirical verification on \texttt{37a1}, \texttt{389a1}, and \texttt{5077a1}
-together with our $43{,}416$-check Python suite and $28$-theorem core Lean~4.33.1
+and positivity of $C_{E,\Gamma}$, noting its connection to the local-imprimitivity
+classification of Jones, Pappalardi, and Stevenhagen~\cite{JonesPappalardiStevenhagen2026}),
+the Hensel root-discriminant bound, the pure-ERH explicit formula for cyclic
+Hecke $L$-functions, Deuring cyclic induction, and Theorem~\ref{thm:level}
+(level of distribution $\theta = 1/4$). Section~\ref{sec:asymptotic} establishes
+the N\'eron--Tate quadratic height pigeonhole bound and proves
+Theorem~\ref{thm:exact-r7} ($r \ge 7$ exact asymptotic and fixed-index
+asymptotic). Section~\ref{sec:low-rank} proves Theorem~\ref{thm:low-rank}
+(low-rank $P_2$ and $P_1$ hierarchy with leading constant $C_{E,\Gamma}$) and
+explains why $r = 6$ is the balancing threshold of the present combination of
+estimates. Finally, Section~\ref{sec:verification} presents empirical
+verification on \texttt{37a1}, \texttt{389a1}, and \texttt{5077a1} together
+with our $49{,}279$-check Python suite and $28$-theorem core Lean~4.33.1
 formalization.
 
 
@@ -885,7 +930,7 @@ $(\ell - 1)^2(\ell + 1) \ge \ell^2 - 1$ and $\ell^{2r} \ge \ell^r$, whence
 $0 < \delta_r(\ell) < 1$.
 \end{proof}
 
-We now prove the Optimal Rank-$1$ Four-Term Affine Mirabolic Identity.
+We now prove the Rank-$1$ Four-Term Affine Mirabolic Identity.
 
 \begin{proof}[Proof of Theorem~\ref{thm:identity}(a)]
 Let $\ell \nmid M_{E,P}$, so $\Gal(K_{\ell,P}/\QQ) \cong G_{\ell,1}^{\mathrm{aff}}
@@ -914,15 +959,15 @@ $G \coloneqq G_{\ell,1}^{\mathrm{aff}}$ and their fixed fields:
   $n_1(p; K_{\ell,P}) = \Ind_{\{I\}}^G(1)(v, g) = |G|\,\One_{(v,g)=(0,I)}$.
 \end{enumerate}
 
-The group-algebra identity~\eqref{eq:opt-rank1} is equivalent to
-\begin{equation}\label{eq:opt-rank1-char}
+The group-algebra identity~\eqref{eq:aff-rank1} is equivalent to
+\begin{equation}\label{eq:aff-rank1-char}
   \One_{\cC_{\ell,1}^{\mathrm{aff}}}
   = \frac{1}{\ell}\Ind_{H_{\mathrm{pt}}}^G(1)
     + \frac{1}{\ell(\ell - 1)}\Ind_{N \rtimes H_{\mathrm{mir}}}^G(1)
     - \frac{1}{\ell}\Ind_G^G(1)
     - \frac{\ell}{|G|}\Ind_{\{I\}}^G(1).
 \end{equation}
-We verify~\eqref{eq:opt-rank1-char} pointwise across all five Frobenius profiles
+We verify~\eqref{eq:aff-rank1-char} pointwise across all five Frobenius profiles
 of $(v, g) \in G_{\ell,1}^{\mathrm{aff}}$:
 \begin{itemize}
   \item $k = 0$: $F_1 = 1$, $n_1(p; F_\ell) = 0$, $\One_{(0,I)} = 0$.
@@ -942,7 +987,7 @@ of $(v, g) \in G_{\ell,1}^{\mathrm{aff}}$:
   RHS $= \frac{\ell^2}{\ell} + \frac{\ell^2 - 1}{\ell(\ell - 1)} - \frac{1}{\ell} - \ell
   = \ell + \frac{\ell + 1}{\ell} - \frac{1}{\ell} - \ell = 1 = \One_{\cC}$.
 \end{itemize}
-In all five cases~\eqref{eq:opt-rank1-char} holds identically. Taking the inner
+In all five cases~\eqref{eq:aff-rank1-char} holds identically. Taking the inner
 product with $1_G$ (since $\langle \Ind_H^G(1), 1_G \rangle_G = 1$ for every
 subgroup $H \le G$) yields the main-term density
 \[
@@ -954,7 +999,7 @@ subgroup $H \le G$) yields the main-term density
 Finally, multiplying each absolute coefficient by the corresponding index
 $[G : H]$ gives the exact Chebotarev $\ell^1$-weight
 \[
-  W_1^{\mathrm{opt}}(\ell)
+  W_1^{\mathrm{aff}}(\ell)
   = \frac{1}{\ell}\cdot\ell^2
     + \frac{1}{\ell(\ell - 1)}\cdot(\ell^2 - 1)
     + \frac{1}{\ell}\cdot 1
@@ -965,7 +1010,7 @@ $[G : H]$ gives the exact Chebotarev $\ell^1$-weight
 \end{proof}
 
 \begin{remark}[Origin of the Cancellation of $K_\ell$]\label{rem:Kl-cancel}
-Conceptually,~\eqref{eq:opt-rank1-char} arises by combining
+Conceptually,~\eqref{eq:aff-rank1-char} arises by combining
 \[
   \frac{1}{\ell}\bigl(F_1(v, g) - 1 + \One_{\det(g - I) = 0}(g)\bigr)
   = \One_{k = 1,\, v \in \im(g - I)} + \ell\,\One_{(v, g) = (0, I)}
@@ -1002,14 +1047,15 @@ with exact Chebotarev $\ell^1$-weight
   = 2\ell^2 + 2\ell + 1.
 \]
 Although~\eqref{eq:pair-rank1} already improves Serre's $\ell^4$ weight by two
-powers of $\ell$ (matching the GRH+AHC exponent $\ell^2$ without AHC and lifting
-Gupta--Murty's rank-$18$ record to $r \ge 10$, with positive density for
-$r \ge 7$ via the Mirabolic Bridge of~\cite{Pham2026Koblitz}; see
-Remark~\ref{rem:bridge-comp}), our four-term identity~\eqref{eq:opt-rank1} strictly
+powers of $\ell$ (matching the GRH+AHC Cauchy--Schwarz exponent $\ell^2$ without
+AHC and lowering Gupta--Murty's~\cite[Theorem~3]{GuptaMurty1986} rank-$18$
+exact-asymptotic threshold to $r \ge 10$, with positive density for $r \ge 7$
+via the Mirabolic Bridge of~\cite{Pham2026Koblitz}; see
+Remark~\ref{rem:bridge-comp}), our four-term identity~\eqref{eq:aff-rank1} strictly
 dominates~\eqref{eq:pair-rank1} at every prime $\ell \ge 2$ by a full factor of
 $\ell$:
 \[
-  W_1^{\mathrm{opt}}(\ell) = 2\ell + 1 + \frac{2}{\ell}
+  W_1^{\mathrm{aff}}(\ell) = 2\ell + 1 + \frac{2}{\ell}
   \;<\; 2\ell^2 + 2\ell + 1 = W_1^{\mathrm{pair}}(\ell)
   \qquad (\forall \ell \ge 2),
 \]
@@ -1097,15 +1143,15 @@ Identity~\cite[Lemma~2.1]{Pham2026Koblitz} lifted to $G$ reads
   = \frac{1}{\ell - 1}\Ind_{H_{\mathrm{mir},r}}^G(1)
     - \frac{\ell}{|\GL_2(\FF_\ell)|}\Ind_{N_r}^G(1).
 \]
-Thus identity~\eqref{eq:opt-rankr} is equivalent to the six-term group-algebra
+Thus identity~\eqref{eq:aff-rankr} is equivalent to the six-term group-algebra
 equation
-\begin{equation}\label{eq:opt-rankr-char}
+\begin{equation}\label{eq:aff-rankr-char}
   \One_{\cC_{\ell,r}^{\mathrm{aff}}}
   = \frac{1}{\ell^r}\Bigl(\Ind_{H_{\mathrm{pt},r}}^G(1) - \Ind_G^G(1) + \One_{\det(g-I)=0}\Bigr)
     + \frac{1}{|B_\ell|\,\ell^r}\Ind_{H_L}^G(1)
     - \frac{\ell^r + \ell}{|G|}\Ind_{\{I\}}^G(1).
 \end{equation}
-We verify~\eqref{eq:opt-rankr-char} pointwise across all six Frobenius profiles of
+We verify~\eqref{eq:aff-rankr-char} pointwise across all six Frobenius profiles of
 $(v_1, \dots, v_r, g) \in G$, using Lemma~\ref{lem:line-subgp}(b):
 \begin{itemize}
   \item $k = 0$: $\prod F_i = 1$, $\One_{\det=0} = 0$, $m = 0$, $\One_{\mathrm{id}} = 0$.
@@ -1139,7 +1185,7 @@ Taking the inner product with $1_G$ gives the main-term density
 Finally, summing $|c_H|\,[G : H]$ across the six terms (noting
 $[G : H_L]/(|B_\ell|\ell^r) = |\GL_2(\FF_\ell)|/|B_\ell| = \ell + 1$) yields
 \begin{align*}
-  W_r^{\mathrm{opt}}(\ell)
+  W_r^{\mathrm{aff}}(\ell)
   &= \frac{\ell^{2r}}{\ell^r} + \frac{1}{\ell^r}
      + \frac{\ell^2 - 1}{\ell^r(\ell - 1)}
      + \frac{\ell}{\ell^r}
@@ -1159,7 +1205,7 @@ Let $d \ge 1$ be squarefree with $\gcd(d, M_{E,\Gamma}) = 1$, and let
 $p \nmid d N_E$.
 \begin{enumerate}[label=\textup{(\alph*)}]
   \item For $r = 1$ ($\Gamma = \langle P \rangle$), index the four local fixed
-  fields of~\eqref{eq:opt-rank1} at each prime $\ell \mid d$ by
+  fields of~\eqref{eq:aff-rank1} at each prime $\ell \mid d$ by
   $j_\ell \in \{1, 2, 3, 4\}$:
   \[
     (L_{\ell,1}, c_{\ell,1}) = (\QQ(Q_\ell), \tfrac{1}{\ell}), \quad
@@ -1181,11 +1227,11 @@ $p \nmid d N_E$.
     = \prod_{\ell \mid d} \Bigl(2\ell + 1 + \frac{2}{\ell}\Bigr).
   \end{equation}
 
-  \item For general $r \ge 2$, multiplying~\eqref{eq:opt-rankr} over all $\ell \mid d$
+  \item For general $r \ge 2$, multiplying~\eqref{eq:aff-rankr} over all $\ell \mid d$
   expresses $\One_{d \mid I_\Gamma(p)}$ as a linear combination of $6^{\omega(d)}$
   degree-$1$ prime-ideal counting functions $n_1(p; L_{\mathbf{j}})$ with
   coefficient sum $\prod_{\ell \mid d}\delta_r(\ell)$ and weighted degree sum
-  $\prod_{\ell \mid d} W_r^{\mathrm{opt}}(\ell)$.
+  $\prod_{\ell \mid d} W_r^{\mathrm{aff}}(\ell)$.
 \end{enumerate}
 \end{proposition}
 
@@ -1198,40 +1244,42 @@ unramified at $p$, the compositum $M = \prod_{\ell \mid d} M_\ell$ satisfies
 $[M : \QQ] = \prod_{\ell \mid d}[M_\ell : \QQ]$ and
 $n_1(p; M) = \prod_{\ell \mid d} n_1(p; M_\ell)$ (since degree-$1$ primes above
 $p$ correspond to Frobenius fixed points on the product coset space).
-Multiplying~\eqref{eq:opt-rank1} over $\ell \mid d$ and expanding gives~\eqref{eq:comp-id},
+Multiplying~\eqref{eq:aff-rank1} over $\ell \mid d$ and expanding gives~\eqref{eq:comp-id},
 and the weighted degree sum factors immediately as
 \[
   \sum_{\mathbf{j}} |c_{\mathbf{j}}|\,[L_{\mathbf{j}} : \QQ]
   = \sum_{\mathbf{j}} \prod_{\ell \mid d} \bigl(|c_{\ell, j_\ell}|\,[L_{\ell, j_\ell} : \QQ]\bigr)
   = \prod_{\ell \mid d} \sum_{j = 1}^4 |c_{\ell, j}|\,[L_{\ell, j} : \QQ]
-  = \prod_{\ell \mid d} W_1^{\mathrm{opt}}(\ell).
+  = \prod_{\ell \mid d} W_1^{\mathrm{aff}}(\ell).
 \]
 The proof of~(b) is identical with six local factors per prime $\ell \mid d$.
 \end{proof}
 
 
 % ============================================================================
-\section{Universal Spectral Lower Bound and Exact Mackey Optimality}\label{sec:mackey}
+\section{Fourier $\ell^1$-Norm Lower Bound and Mackey Analysis}\label{sec:mackey}
 % ============================================================================
 
-In this section we prove Theorem~\ref{thm:identity}(c), establishing that our
-four-term pure-Dedekind identity~\eqref{eq:opt-rank1} achieves the exact
-information-theoretic lower bound for any character-based or permutation-based
-Chebotarev estimate on $G_{\ell,1}^{\mathrm{aff}}$.
+In this section we prove Theorem~\ref{thm:identity}(c), computing the exact
+Fourier $\ell^1$-norm (Bella\"iche's Littlewood complexity~\cite{Bellaiche2016})
+of $\One_{\cC_{\ell,1}^{\mathrm{aff}}}$ on $G_{\ell,1}^{\mathrm{aff}}$ and
+quantifying the positive excess by which the Chebotarev weight
+$W_1^{\mathrm{aff}}(\ell)$ of~\eqref{eq:aff-rank1} exceeds it.
 
-\subsection{Universal Spectral Lower Bound for Permutation Decompositions}
+\subsection{Bella\"iche's Fourier $\ell^1$-Norm Lower Bound for Permutation Decompositions}
 Let $G$ be a finite group, let $\widehat{G}$ denote the set of irreducible
 complex characters of $G$, and equip the space of class functions on $G$ with
 the inner product
 $\langle f_1, f_2 \rangle_G \coloneqq \frac{1}{|G|}\sum_{g \in G} f_1(g)\overline{f_2(g)}$.
-Define the \emph{Fourier $\ell^1$-norm} (or \emph{Artin spectral norm}) of a
-class function $\varphi : G \to \CC$ by
+Following Bella\"iche~\cite{Bellaiche2016}, define the \emph{Fourier $\ell^1$-norm}
+(or \emph{Littlewood complexity}) of a class function $\varphi : G \to \CC$ by
 \[
   \|\widehat{\varphi}\|_{A(G)}
   \coloneqq \sum_{\chi \in \widehat{G}} |\langle \varphi, \chi \rangle_G|\,\dim(\chi).
 \]
-Notice that if one assumes both GRH and the Artin Holomorphy Conjecture (AHC),
-expanding $\varphi = \sum_{\chi \in \widehat{G}} \langle \varphi, \chi \rangle_G\,\chi$
+As analyzed systematically by Bella\"iche~\cite{Bellaiche2016}, under both GRH
+and the Artin Holomorphy Conjecture (AHC), expanding
+$\varphi = \sum_{\chi \in \widehat{G}} \langle \varphi, \chi \rangle_G\,\chi$
 and summing the Artin $L$-function explicit formula error
 $O(\dim(\chi)\,x^{1/2}\log(\rd_K x))$ term by term yields total weight
 $\|\widehat{\varphi}\|_{A(G)}$ (whereas Cauchy--Schwarz~\cite{MurtyMurtySaradha1988}
@@ -1240,7 +1288,7 @@ $\|\widehat{\varphi}\|_{A(G)} \le (\sum |\langle \varphi, \chi \rangle_G|^2)^{1/
 (\sum \dim(\chi)^2)^{1/2} = \|\varphi\|_{L^2(G)}|G|^{1/2} = |\cC|^{1/2}$ when
 $\varphi = \One_{\cC}$).
 
-\begin{proposition}[Universal Spectral Lower Bound]\label{prop:spec-lb}
+\begin{proposition}[Fourier $\ell^1$-Norm Lower Bound for Permutation Decompositions]\label{prop:spec-lb}
 Let $G$ be any finite group and $\varphi : G \to \CC$ any class function. For
 any collection of subgroups $H \le G$ and coefficients $c_H \in \CC$ satisfying
 $\varphi = \sum_H c_H \Ind_H^G(1)$, one has
@@ -1339,7 +1387,7 @@ dimensions confirms completeness:
 \subsection{Exact Evaluation of $\|\One_{\cC_{\ell,1}^{\mathrm{aff}}}\|_{A(G_{\ell,1}^{\mathrm{aff}})}$}
 We now compute $\langle \One_{\cC_{\ell,1}^{\mathrm{aff}}}, \chi \rangle_G$
 explicitly for every $\chi \in \widehat{G_{\ell,1}^{\mathrm{aff}}}$ using our
-four-term identity~\eqref{eq:opt-rank1-char}.
+four-term identity~\eqref{eq:aff-rank1-char}.
 
 \begin{lemma}[Exact Fourier Coefficients on $G_{\ell,1}^{\mathrm{aff}}$]\label{lem:fourier-coeffs}
 Let $\ell \ge 2$ be prime, $G = G_{\ell,1}^{\mathrm{aff}}$, and
@@ -1398,7 +1446,7 @@ proving the exact formula for $m_\chi$.
 irreducible representation ($\sigma \in \widehat{M}$). Since $\pi|_N$ contains
 no trivial constituent, $\langle \Ind_{N \rtimes H_{\mathrm{mir}}}^G(1), \pi \rangle_G
 = \dim(\pi^{N \rtimes H_{\mathrm{mir}}}) = 0$ and $\langle \Ind_G^G(1), \pi \rangle_G = 0$.
-Applying~\eqref{eq:opt-rank1-char} together with Frobenius reciprocity therefore gives
+Applying~\eqref{eq:aff-rank1-char} together with Frobenius reciprocity therefore gives
 \begin{equation}\label{eq:nontriv-ip-formula}
   \langle \varphi, \pi \rangle_G
   = \frac{1}{\ell}\,\dim(\pi^{H_{\mathrm{pt}}}) - \frac{\ell}{|G|}\,\dim(\pi),
@@ -1499,40 +1547,40 @@ multiplied by dimensions gives
 (At $\ell = 2$, this gives $L_{1,\mathrm{nontriv}}(2) = 4 - 2 - \frac{1}{2} = \frac{3}{2}$
 and $L_{1,\mathrm{infl}}(2) = 2 - \frac{10}{12} = \frac{7}{6}$, summing to
 $\|\One_{\cC_{2,1}^{\mathrm{aff}}}\|_{A(S_4)} = \frac{8}{3}$.)
-Adding~\eqref{eq:L1-infl} yields the exact closed-form spectral floor~\eqref{eq:mackey-exact}
+Adding~\eqref{eq:L1-infl} yields the exact closed-form Fourier $\ell^1$-norm~\eqref{eq:mackey-exact}
 for every prime $\ell \ge 2$:
 \[
   \|\One_{\cC_{\ell,1}^{\mathrm{aff}}}\|_{A(G_{\ell,1}^{\mathrm{aff}})}
   = 2\ell + 1 - \frac{2}{\ell} - \frac{2}{\ell^2}
     - \frac{2(\ell^3 + \ell^2 - 3\ell - 1)}{\ell^2(\ell - 1)^2(\ell + 1)}.
 \]
-Subtracting this from $W_1^{\mathrm{opt}}(\ell) = 2\ell + 1 + \frac{2}{\ell}$
-over the common denominator $\ell^2(\ell - 1)^2(\ell + 1)$ produces the
-miraculous cancellation
+Subtracting this from $W_1^{\mathrm{aff}}(\ell) = 2\ell + 1 + \frac{2}{\ell}$
+over the common denominator $\ell^2(\ell - 1)^2(\ell + 1)$ gives the positive
+excess
 \begin{align*}
-  W_1^{\mathrm{opt}}(\ell) - \|\One_{\cC_{\ell,1}^{\mathrm{aff}}}\|_{A(G_{\ell,1}^{\mathrm{aff}})}
+  W_1^{\mathrm{aff}}(\ell) - \|\One_{\cC_{\ell,1}^{\mathrm{aff}}}\|_{A(G_{\ell,1}^{\mathrm{aff}})}
   &= \frac{4\ell(\ell - 1)^2(\ell + 1) + 2(\ell - 1)^2(\ell + 1) + 2(\ell^3 + \ell^2 - 3\ell - 1)}%
           {\ell^2(\ell - 1)^2(\ell + 1)} \\
   &= \frac{4\ell^4 - 4\ell^2 - 4\ell}{\ell^2(\ell - 1)^2(\ell + 1)}
    = \frac{4(\ell^3 - \ell - 1)}{\ell(\ell - 1)^2(\ell + 1)}
-   = 4\ell\,\delta_1(\ell).
+   = 4\ell\,\delta_1(\ell) > 0.
 \end{align*}
 Finally, $\frac{4(\ell^3 - \ell - 1)}{\ell(\ell - 1)^2(\ell + 1)} < \frac{4}{\ell - 1}$
 reduces directly to $\ell^3 - \ell - 1 < \ell(\ell^2 - 1) = \ell^3 - \ell$,
 which holds identically for every prime $\ell \ge 2$.
 \end{proof}
 
-Table~\ref{tab:mackey} displays exact values of the Mackey spectral floor,
-$W_1^{\mathrm{opt}}(\ell)$, $W_1^{\mathrm{pair}}(\ell)$, Serre's weight
-$|\cC_{\ell,1}^{\mathrm{aff}}|$, and the vanishing spectral excess
+Table~\ref{tab:mackey} displays exact values of Bella\"iche's Fourier
+$\ell^1$-norm, $W_1^{\mathrm{aff}}(\ell)$, $W_1^{\mathrm{pair}}(\ell)$,
+Serre's weight $|\cC_{\ell,1}^{\mathrm{aff}}|$, and the positive excess
 $4\ell\,\delta_1(\ell)$ across representative primes.
 
 \begin{table}[htbp]
 \centering
-\caption{Exact Mackey spectral floor vs.\ permutation weights on $G_{\ell,1}^{\mathrm{aff}}$.}\label{tab:mackey}
+\caption{Fourier $\ell^1$-norm (Littlewood complexity) vs.\ permutation weights on $G_{\ell,1}^{\mathrm{aff}}$.}\label{tab:mackey}
 \begin{tabular}{@{}rrrrrrr@{}}
 \toprule
-$\ell$ & $|\cC_{\ell,1}^{\mathrm{aff}}|$ (Serre) & $W_1^{\mathrm{pair}}(\ell)$ & $\|\One_{\cC_{\ell,1}^{\mathrm{aff}}}\|_A$ & $W_1^{\mathrm{opt}}(\ell)$ & Excess $4\ell\delta_1(\ell)$ & Ratio $W_1^{\mathrm{opt}}/\|\One_\cC\|_A$ \\
+$\ell$ & $|\cC_{\ell,1}^{\mathrm{aff}}|$ (Serre) & $W_1^{\mathrm{pair}}(\ell)$ & $\|\One_{\cC_{\ell,1}^{\mathrm{aff}}}\|_A$ & $W_1^{\mathrm{aff}}(\ell)$ & Excess $4\ell\delta_1(\ell)$ & Ratio $W_1^{\mathrm{aff}}/\|\One_\cC\|_A$ \\
 \midrule
 $2$  & $10$      & $13$    & $2.66667$   & $6.00000$   & $3.333333$ & $2.250000$ \\
 $3$  & $69$      & $25$    & $5.75000$   & $7.66667$   & $1.916667$ & $1.333333$ \\
@@ -1648,6 +1696,9 @@ to $C_{E,\Gamma} > 0$:
   with no entanglement forcing $\bigcup_{\ell \mid M_{E,\Gamma}} \cD_{\ell,\Gamma} = G_{M_{E,\Gamma},\Gamma}$
   (which is certified in practice by exhibiting a single prime
   $p \nmid M_{E,\Gamma} N_E$ with $I_\Gamma(p) = 1$), then $C_{E,\Gamma} > 0$.
+  For a systematic study of when $C_{E,P} = 0$ occurs via local imprimitivity
+  (encoded in the adelic Kummer representation $\rho_{E,P} : G_\QQ \to \GL_3(\widehat{\ZZ})$),
+  see Jones, Pappalardi, and Stevenhagen~\cite{JonesPappalardiStevenhagen2026}.
 \end{enumerate}
 \end{remark}
 
@@ -1757,7 +1808,7 @@ $\gcd(d', M) = 1$ and every $x \ge 2$,
   \Bigl|\#\bigl\{p \le x : p \nmid d' M N_E,\; \Frob_p|_{K_{M,\Gamma}} \in \cS,\;
     d' \mid I_\Gamma(p)\bigr\}
     - \frac{|\cS|}{|G_{M,\Gamma}|}\Bigl(\prod_{\ell \mid d'} \delta_r(\ell)\Bigr)\Li(x)\Bigr| \\
-  \ll_{E,\Gamma,M} \Bigl(\prod_{\ell \mid d'} W_r^{\mathrm{opt}}(\ell)\Bigr)
+  \ll_{E,\Gamma,M} \Bigl(\prod_{\ell \mid d'} W_r^{\mathrm{aff}}(\ell)\Bigr)
     x^{1/2}\log(d' N_E x).
 \end{aligned}
 \end{equation}
@@ -1785,7 +1836,7 @@ By Proposition~\ref{prop:composite}, we expand
 $\One_{d' \mid I_\Gamma(p)} = \sum_{\mathbf{j}} c_{\mathbf{j}}\, n_1(p; L_{\mathbf{j}})$
 with $L_{\mathbf{j}} \subseteq K_{d',\Gamma}$,
 $\sum_{\mathbf{j}} c_{\mathbf{j}} = \prod_{\ell \mid d'} \delta_r(\ell)$, and
-$\sum_{\mathbf{j}} |c_{\mathbf{j}}|\,[L_{\mathbf{j}} : \QQ] = \prod_{\ell \mid d'} W_r^{\mathrm{opt}}(\ell)$.
+$\sum_{\mathbf{j}} |c_{\mathbf{j}}|\,[L_{\mathbf{j}} : \QQ] = \prod_{\ell \mid d'} W_r^{\mathrm{aff}}(\ell)$.
 
 Multiplying~\eqref{eq:deuring-id} (summed over $C \subseteq \cS$) by the
 expansion of $\One_{d' \mid I_\Gamma(p)}$ expresses
@@ -1835,7 +1886,7 @@ $\log \rd_{\widetilde{M}_{\mathbf{j}}} \le (2r + 5)\log(M d') + \log N_E$):
       \frac{|G_{M,\Gamma}|}{|Z_{G_{M,\Gamma}}(g_0)|}
       \Bigl(\sum_{\mathbf{j}} |c_{\mathbf{j}}|\,[L_{\mathbf{j}} : \QQ]\Bigr)
       x^{1/2}\log(d' M N_E x) \\
-    &\ll_{E,\Gamma,M} \Bigl(\prod_{\ell \mid d'} W_r^{\mathrm{opt}}(\ell)\Bigr)
+    &\ll_{E,\Gamma,M} \Bigl(\prod_{\ell \mid d'} W_r^{\mathrm{aff}}(\ell)\Bigr)
       x^{1/2}\log(d' N_E x),
   \end{align*}
   since $|\cS|$, $|H_0|$, and $|G_{M,\Gamma}|$ depend only on $(E, \Gamma, M)$.
@@ -2042,24 +2093,24 @@ where
 \[
   |R_{\mathrm{ERH}}(x)|
   \ll_{E,\Gamma,M}
-    \Bigl(\sum_{d' \mid P_0} \prod_{\ell \mid d'} W_r^{\mathrm{opt}}(\ell)\Bigr)
+    \Bigl(\sum_{d' \mid P_0} \prod_{\ell \mid d'} W_r^{\mathrm{aff}}(\ell)\Bigr)
     x^{1/2}\log(P_0 N_E x).
 \]
 We bound the two error contributions cleanly:
 \begin{enumerate}
   \item \emph{ERH remainder.} For every prime $\ell \ge 2$,
-  Theorem~\ref{thm:identity}(a)--(b) gives $W_1^{\mathrm{opt}}(\ell)
+  Theorem~\ref{thm:identity}(a)--(b) gives $W_1^{\mathrm{aff}}(\ell)
   = 2\ell + 1 + 2/\ell \le 3\ell$ when $r = 1$, and
-  $W_r^{\mathrm{opt}}(\ell) = 2\ell^r + 2\ell + 1 + (2\ell + 2)/\ell^r
+  $W_r^{\mathrm{aff}}(\ell) = 2\ell^r + 2\ell + 1 + (2\ell + 2)/\ell^r
   \le 4\ell^r$ for all $r \ge 2$ (checking $\ell = 2, r = 2$: $14.5 \le 16$,
   and for $\ell^r \ge 8$: $2\ell + 1 + (2\ell + 2)/\ell^r \le 2\ell^r$).
-  Hence $1 + W_r^{\mathrm{opt}}(\ell) \le 5\ell^r$ holds for all $\ell \ge 2$
+  Hence $1 + W_r^{\mathrm{aff}}(\ell) \le 5\ell^r$ holds for all $\ell \ge 2$
   and $r \ge 1$. By the prime number theorem
   $\log P_0 \le \vartheta(y_1) = (1 + o(1))y_1$ and
   $\pi(y_1) = (1 + o(1)) y_1/\log y_1$,
   \begin{align*}
-    \sum_{d' \mid P_0} \prod_{\ell \mid d'} W_r^{\mathrm{opt}}(\ell)
-    &= \prod_{\substack{\ell \le y_1 \\ \ell \nmid M}} \bigl(1 + W_r^{\mathrm{opt}}(\ell)\bigr)
+    \sum_{d' \mid P_0} \prod_{\ell \mid d'} W_r^{\mathrm{aff}}(\ell)
+    &= \prod_{\substack{\ell \le y_1 \\ \ell \nmid M}} \bigl(1 + W_r^{\mathrm{aff}}(\ell)\bigr)
      \le \prod_{\ell \le y_1} (5\ell^r) \\
     &= 5^{\pi(y_1)} P_0^r
      = \exp\Bigl(\bigl(r + o(1)\bigr) y_1\Bigr).
@@ -2096,11 +2147,11 @@ Inserting both bounds into~\eqref{eq:ie-decomp} proves~\eqref{eq:small-ie}.
 
 \subsection{Multi-Rank Medium-Range Prime Elimination}
 The next proposition eliminates all medium-range primes
-$\ell \in (y_1, z]$ dividing $I_\Gamma(p)$ simultaneously with the optimal
+$\ell \in (y_1, z]$ dividing $I_\Gamma(p)$ simultaneously with the
 cutoff $z$ up to $x^{1/4}(\log x)^{-B}$ and the sharp main-term decay
 $O_{E,\Gamma}(x/((\log x)^{r+1}\log\log x))$, by splitting the medium range at
 $z_0 \coloneqq x^{\frac{1}{2r+3}}$: using the general rank-$r$ identity on
-$(y_1, z_0]$ and the optimal rank-$1$ identity on $(z_0, z]$.
+$(y_1, z_0]$ and the four-term rank-$1$ identity on $(z_0, z]$.
 
 \begin{proposition}[Multi-Rank Medium-Range Elimination]\label{prop:medium-elim}
 Assume Hypothesis~\ref{hyp:ERH}. Let $E/\QQ$ be non-CM and
@@ -2162,7 +2213,7 @@ Summing over all primes $\ell \in (y_1, z_0]$ yields:
 
 \emph{Sub-range 2: $z_0 < \ell \le z$ (empty if $z \le z_0$).}
 Since $\ell > z_0 > M_{E,P_1}$, every such prime is unentangled for $(E, P_1)$.
-Applying the Optimal Rank-$1$ Four-Term Identity~\eqref{eq:opt-rank1} with
+Applying the Rank-$1$ Four-Term Identity~\eqref{eq:aff-rank1} with
 Lemma~\ref{lem:hecke-erh}(b) and Lemma~\ref{lem:hensel} gives
 \[
   \#\bigl\{p \le x : p \nmid \ell N_E,\; \ell \mid I_{P_1}(p)\bigr\}
@@ -2319,22 +2370,23 @@ $x^{1/4}$):
     r = 9: &\quad 1 - \log(12/11) = 0.9129886230\dots > 91.2\%.
   \end{align*}
 \end{itemize}
-By cancelling $K_\ell$ and dropping $W_1(\ell)$ from $2\ell^2 + 2\ell + 1$
-directly to the Mackey spectral floor $2\ell + 1 + 2/\ell$, our optimal
-identity~\eqref{eq:opt-rank1} closes the entire $[x^{1/6}, x^{1/4}]$ bridge at
-\emph{zero density loss}, upgrading $r = 7, 8, 9$ from $71.2\% / 81.8\% / 91.3\%$
-positive lower density all the way to the $100\%$ exact Lang--Trotter asymptotic
-with error $O_{E,\Gamma}(x/((\log x)^{r+1}\log\log x))$.
+By cancelling $K_\ell$ and reducing $W_1(\ell)$ from $2\ell^2 + 2\ell + 1$
+to $2\ell + 1 + 2/\ell$, the four-term identity~\eqref{eq:aff-rank1} closes the
+entire $[x^{1/6}, x^{1/4}]$ bridge at zero density loss, upgrading $r = 7, 8, 9$
+from the partial lower densities $(1 - \log\frac{12}{r+2})C_{E,\Gamma}$
+(and upgrading the positive-density rank-$7$ range of~\cite[Theorem~4 and Section~5]{GuptaMurty1990})
+to the exact Lang--Trotter asymptotic $C_{E,\Gamma}\Li(x) + O_{E,\Gamma}(x/((\log x)^{r+1}\log\log x))$.
 \end{remark}
 
 
 % ============================================================================
-\section{Low-Rank Near-Primitive Index Hierarchy and the Critical Rank-$6$ Barrier}\label{sec:low-rank}
+\section{Low-Rank Near-Primitive Index Hierarchy and the Rank-$6$ Method Threshold}\label{sec:low-rank}
 % ============================================================================
 
 We now turn to the low-rank regime $1 \le r \le 6$, proving
-Theorem~\ref{thm:low-rank} and explaining why $r = 6$ represents the exact
-structural barrier of the Mackey spectral floor.
+Theorem~\ref{thm:low-rank} and explaining why $r = 6$ is the exact balancing
+threshold of the present combination of individual-prime ERH estimates and the
+N\'eron--Tate height pigeonhole tail.
 
 \subsection{Proof of Theorem~\ref{thm:low-rank}}
 \begin{proof}[Proof of Theorem~\ref{thm:low-rank}]
@@ -2459,23 +2511,28 @@ whenever $k \ge 1$. We now examine each rank in turn:
 \end{enumerate}
 \end{proof}
 
-\subsection{The Critical Rank-$6$ Spectral-Floor Barrier}\label{sec:barrier}
-Why does Theorem~\ref{thm:exact-r7} stop precisely at $r = 7$, leaving a
-logarithmically narrow prime band $(x^{1/4}(\log x)^{-4}, 2 x^{1/4}(\log x)^6)$
-at $r = 6$? We record the exact structural reason.
+\subsection{The Rank-$6$ Balancing Threshold of the Present Method}\label{sec:threshold}
+Why does Theorem~\ref{thm:exact-r7} yield the exact asymptotic precisely for
+$r \ge 7$, leaving a logarithmically narrow prime band
+$(x^{1/4}(\log x)^{-4}, 2 x^{1/4}(\log x)^6)$ at $r = 6$? We record the
+balancing mechanism of the present proof (noting that this reflects a
+limitation of combining individual-prime Chebotarev estimates with the
+height-pigeonhole tail, rather than an obstruction to the Lang--Trotter
+conjecture or to other methods).
 
-\begin{remark}[Sharpness of $r = 7$ under Individual-Prime Pure-ERH Chebotarev]\label{rem:r6-barrier}
+\begin{remark}[Balancing Mechanism at $r = 6$ under Individual-Prime Chebotarev and Height Tail]\label{rem:r6-threshold}
 By Theorem~\ref{thm:identity}(c) (Proposition~\ref{prop:spec-lb} and
-\eqref{eq:mackey-exact}), \emph{no} signed linear combination of Dedekind zeta
-functions---and indeed \emph{no} character expansion on $G_{\ell,1}^{\mathrm{aff}}$
-even under full GRH+AHC---can yield a per-prime Chebotarev remainder smaller
-than $\asymp \ell\, x^{1/2}\log(\ell N_E x)$. Summing this irreducible
-spectral-floor remainder over all primes $\ell \le z$ produces
+\eqref{eq:mackey-exact}), any linear combination of Dedekind zeta functions
+for $\One_{\cC_{\ell,1}^{\mathrm{aff}}}$ on $G_{\ell,1}^{\mathrm{aff}}$---and
+more generally any single-prime character expansion bounded via Bella\"iche's
+Fourier $\ell^1$-norm~\cite{Bellaiche2016}---has per-prime Chebotarev weight
+at least $\asymp \ell$, giving a per-prime remainder $\asymp \ell\, x^{1/2}\log(\ell N_E x)$.
+Summing this per-prime remainder over all primes $\ell \le z$ produces
 \[
   \sum_{\ell \le z} \ell\, x^{1/2}\log(\ell N_E x)
   \asymp z^2 x^{1/2}\frac{\log x}{\log z},
 \]
-which remains $o(x/\log x)$ if and only if $z = o\bigl(x^{1/4}(\log x)^{-1/2}\bigr)$
+which remains $o(x/\log x)$ only for $z = o\bigl(x^{1/4}(\log x)^{-1/2}\bigr)$
 (and remains $\le \eta\, x/\log x$ for small $\eta > 0$ only up to
 $z \ll \eta^{1/2} x^{1/4}(\log x)^{-1/2}$).
 
@@ -2483,17 +2540,17 @@ On the other hand, at rank $r = 6$, the N\'eron--Tate height pigeonhole tail
 $\#\{p \le x : |\bar{\Gamma}_p| \le Y\} \ll_\Gamma Y^{4/3}/\log x$ allows
 taking $Y = c\, x^{3/4}$ (for a small constant $c > 0$ making the tail
 $<\frac{1}{4} C_{E,\Gamma}\Li(x)$), which forces $I_\Gamma(p) < \frac{2}{c} x^{1/4}$.
-Thus the height-tail exponent $\frac{2}{r+2} = \frac{1}{4}$ collides
-\emph{identically} with the Mackey spectral floor cutoff $1/4$, leaving an
-unbridged thin band $\bigl(\eta^{1/2} x^{1/4}(\log x)^{-1/2},\, \frac{2}{c} x^{1/4}\bigr)$
-of width $\asymp (\log x)^{1/2}$ right at $x^{1/4}$!
+Thus the height-tail exponent $\frac{2}{r+2} = \frac{1}{4}$ coincides with the
+single-prime Chebotarev cutoff $1/4$, leaving an unbridged thin band
+$\bigl(\eta^{1/2} x^{1/4}(\log x)^{-1/2},\, \frac{2}{c} x^{1/4}\bigr)$ of
+width $\asymp (\log x)^{1/2}$ around $x^{1/4}$.
 
-Consequently, breaking $r = 6$ (even for positive lower density) cannot be
-achieved by any further refinement of the finite-group identity on
-$G_{\ell,1}^{\mathrm{aff}}$ alone: it requires either a Bombieri--Vinogradov
-average Chebotarev theorem over $\ell$ for the non-abelian family
-$\{K_{\ell,P}\}_\ell$ (going beyond individual-$\ell$ ERH), or an improvement
-to the height-pigeonhole exponent $1 + 2/r$ for $|\bar{\Gamma}_p| \le Y$.
+Consequently, pushing exact generation down to $r \le 6$ requires new input
+beyond combining individual-prime Chebotarev bounds on $G_{\ell,1}^{\mathrm{aff}}$
+with Lemma~\ref{lem:height-tail}---for example, an average Chebotarev estimate
+over $\ell$ for the family $\{K_{\ell,P}\}_\ell$, an improvement to the
+height-pigeonhole exponent $1 + 2/r$ for $|\bar{\Gamma}_p| \le Y$, or a
+different sieve mechanism altogether.
 \end{remark}
 
 Table~\ref{tab:rank-hierarchy} summarizes our complete pure-ERH theorem
@@ -2505,15 +2562,15 @@ hierarchy across all ranks $r \ge 1$.
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}cccc@{}}
 \toprule
-Rank $r$ & Generic Index Bound & Full-Density Theorem ($(C_{E,\Gamma} - o(1))\Li(x)$) & Error Term \\
+Rank $r$ & Generic Index Bound & Theorem with Leading Constant $C_{E,\Gamma}$ ($(C_{E,\Gamma} - o(1))\Li(x)$) & Error Term \\
 \midrule
 $r = 1$ & $< 2 x^{2/3}\log x$ & $\Omega(I_P(p)) \le 2$ ($P_2$), $P^-(I_P(p)) > x^{1/4}(\log x)^{-2}$ & $O(x/((\log x)^2\log\log x))$ \\
 $r = 2$ & $< 2 x^{1/2}(\log x)^2$ & $\Omega(I_\Gamma(p)) \le 2$ ($P_2$; semiprimes in $x^{1/4 \pm o(1)}$) & $O(x/((\log x)^3\log\log x))$ \\
-$r = 3$ & $< 2 x^{2/5}(\log x)^3$ & $\Omega(I_\Gamma(p)) \le 1$ ($P_1$: exact or prime!) & $O(x/((\log x)^4\log\log x))$ \\
-$r = 4$ & $< 2 x^{1/3}(\log x)^4$ & $\Omega(I_\Gamma(p)) \le 1$ ($P_1$: exact or prime!) & $O(x/((\log x)^5\log\log x))$ \\
-$r = 5$ & $< 2 x^{2/7}(\log x)^5$ & $\Omega(I_\Gamma(p)) \le 1$ ($P_1$: exact or prime!) & $O(x/((\log x)^6\log\log x))$ \\
+$r = 3$ & $< 2 x^{2/5}(\log x)^3$ & $\Omega(I_\Gamma(p)) \le 1$ ($P_1$: exact or prime) & $O(x/((\log x)^4\log\log x))$ \\
+$r = 4$ & $< 2 x^{1/3}(\log x)^4$ & $\Omega(I_\Gamma(p)) \le 1$ ($P_1$: exact or prime) & $O(x/((\log x)^5\log\log x))$ \\
+$r = 5$ & $< 2 x^{2/7}(\log x)^5$ & $\Omega(I_\Gamma(p)) \le 1$ ($P_1$: exact or prime) & $O(x/((\log x)^6\log\log x))$ \\
 $r = 6$ & $< 2 x^{1/4}(\log x)^6$ & $\Omega(I_\Gamma(p)) \le 1$ ($P_1$; primes in $x^{1/4 \pm o(1)}$) & $O(x/((\log x)^7\log\log x))$ \\
-$\mathbf{r \ge 7}$ & $< 2 x^{2/(r+2)}(\log x)^{r+1}$ & $\mathbf{I_\Gamma(p) = 1}$ \textbf{(EXACT ASYMPTOTIC + FIXED $m$!)} & $O(x/((\log x)^{r+1}\log\log x))$ \\
+$\mathbf{r \ge 7}$ & $< 2 x^{2/(r+2)}(\log x)^{r+1}$ & $\mathbf{I_\Gamma(p) = 1}$ \textbf{(Exact Asymptotic + Fixed $m$)} & $O(x/((\log x)^{r+1}\log\log x))$ \\
 \bottomrule
 \end{tabular}%
 }
@@ -2601,16 +2658,16 @@ The Python verification suite \texttt{anc/verify\_elliptic\_artin\_mirabolic.py}
 performs $49{,}279$ deterministic checks with $0$ failures:
 \begin{enumerate}[label=\textup{(\roman*)}]
   \item \emph{Exhaustive Rank-$1$ Identities:} exact rational verification of
-  both~\eqref{eq:opt-rank1} ($W_1^{\mathrm{opt}} = 2\ell + 1 + 2/\ell$) and~\eqref{eq:pair-rank1}
+  both~\eqref{eq:aff-rank1} ($W_1^{\mathrm{aff}} = 2\ell + 1 + 2/\ell$) and~\eqref{eq:pair-rank1}
   ($W_1^{\mathrm{pair}} = 2\ell^2 + 2\ell + 1$) across all $24$ elements of
   $G_{2,1}^{\mathrm{aff}}$, all $432$ elements of $G_{3,1}^{\mathrm{aff}}$, and
   all $12{,}000$ elements of $G_{5,1}^{\mathrm{aff}}$.
   \item \emph{Exhaustive Higher-Rank Identities ($r = 2, 3$):} exact rational
-  verification of~\eqref{eq:opt-rankr} across all $96$ elements of
+  verification of~\eqref{eq:aff-rankr} across all $96$ elements of
   $G_{2,2}^{\mathrm{aff}}$, all $3{,}888$ elements of $G_{3,2}^{\mathrm{aff}}$,
   and all $384$ elements of $G_{2,3}^{\mathrm{aff}}$, explicitly separating
   cyclic ($k = 1$) and non-cyclic ($k = 2$, hit vs.\ miss) torsion profiles.
-  \item \emph{Exact Mackey Spectral Floor, Direct Group Checks, and Composite Factorization:}
+  \item \emph{Exact Mackey Fourier Norm, Direct Group Checks, and Composite Factorization:}
   direct character-table check on $G_{2,1}^{\mathrm{aff}} \cong S_4$
   ($\|\One_{\cC_{2,1}^{\mathrm{aff}}}\|_{A(S_4)} = 8/3$), direct group-element
   Frobenius-reciprocity and Parseval checks on $G_{\ell,1}^{\mathrm{aff}}$ for
@@ -2636,13 +2693,13 @@ complementing the exhaustive group-element Python checks above and the
 Galois-cohomological and analytic proofs in Sections~\ref{sec:identities}--\ref{sec:low-rank}:
 \begin{itemize}
   \item \textbf{Part~1 (Theorems~1--7):} pointwise rank-$1$ identities
-  \eqref{eq:opt-rank1} and~\eqref{eq:pair-rank1}, exact density $|\cC_{\ell,1}^{\mathrm{aff}}|$,
+  \eqref{eq:aff-rank1} and~\eqref{eq:pair-rank1}, exact density $|\cC_{\ell,1}^{\mathrm{aff}}|$,
   $|G|$-cancellation and strict weight improvement
-  $W_1^{\mathrm{opt}}(\ell) < W_1^{\mathrm{pair}}(\ell)$ for all $\ell \ge 2$,
+  $W_1^{\mathrm{aff}}(\ell) < W_1^{\mathrm{pair}}(\ell)$ for all $\ell \ge 2$,
   and distributive composite $4$-way weight factorization~\eqref{eq:comp-weight}.
   \item \textbf{Part~2 (Theorems~8--13):} fully expanded six-term rank-$r$
-  pointwise identity~\eqref{eq:opt-rankr} across all six Frobenius profiles, exact
-  cardinality Lemma~\ref{lem:card}, main-term cancellation, weight~\eqref{eq:Wr-opt},
+  pointwise identity~\eqref{eq:aff-rankr} across all six Frobenius profiles, exact
+  cardinality Lemma~\ref{lem:card}, main-term cancellation, weight~\eqref{eq:Wr-aff},
   strict Euler-factor positivity $0 < \delta_r(\ell) < 1$, and the $\ell$-adic
   fixed-index valuation equivalence Lemma~\ref{lem:exact-val}.
   \item \textbf{Part~3 (Theorems~14--20):} dimension-square completeness of
@@ -2653,11 +2710,12 @@ Galois-cohomological and analytic proofs in Sections~\ref{sec:identities}--\ref{
   \item \textbf{Part~4 (Theorems~21--28):} exact rank-threshold equivalences
   $2/(r+2) < 1/4 \iff r \ge 7$, ERH error convergence exponents
   $\frac{4}{r+2} + \frac{1}{2} \le \frac{17}{18} < 1$ and
-  $\frac{r+1}{2r+3} + \frac{1}{2} < 1$, full-density $P_2$ ($r = 1, 2$) and
-  $P_1$ ($3 \le r \le 6$) inequalities, the critical rank-$6$ equality
+  $\frac{r+1}{2r+3} + \frac{1}{2} < 1$, predicted-density $P_2$ ($r = 1, 2$)
+  and $P_1$ ($3 \le r \le 6$) inequalities, the rank-$6$ balancing equality
   $2/(6+2) = 1/4$, and historical threshold comparisons against Gupta--Murty
-  ($r \ge 18$ exact / $r \ge 15$ pos.\ dens.), GRH+AHC ($r \ge 11$ unbridged;
-  $r \ge 10$ exact / $r \ge 9$ pos.\ dens.\ bridged), and our pure-ERH $r \ge 7$.
+  (1986, Thm.~3: $r \ge 18$ exact / $r \ge 15$ pos.\ dens.), GRH+AHC ($r \ge 11$
+  unbridged; $r \ge 10$ exact / $r \ge 9$ pos.\ dens.\ bridged), and our
+  pure-ERH exact asymptotic threshold $r \ge 7$.
 \end{itemize}
 
 
@@ -2680,6 +2738,11 @@ M.~I.~Bashmakov,
 \emph{The cohomology of abelian varieties over a number field},
 Uspekhi Mat.\ Nauk \textbf{27} (1972), no.~6 (168), 25--66;
 English transl.\ in Russian Math.\ Surveys \textbf{27} (1972), no.~6, 25--70.
+
+\bibitem{Bellaiche2016}
+J.~Bella\"iche,
+\emph{Th\'eor\`eme de Chebotarev et complexit\'e de Littlewood},
+Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ (4) \textbf{49} (2016), no.~3, 579--632.
 
 \bibitem{Bhargava2026}
 M.~Bhargava,
@@ -2726,6 +2789,11 @@ H.~Iwaniec and E.~Kowalski,
 \emph{Analytic Number Theory},
 American Mathematical Society Colloquium Publications, vol.~53,
 Amer.\ Math.\ Soc., Providence, RI, 2004.
+
+\bibitem{JonesPappalardiStevenhagen2026}
+N.~Jones, F.~Pappalardi, and P.~Stevenhagen,
+\emph{Locally imprimitive points on elliptic curves},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{180} (2026), 663--683.
 
 \bibitem{LagariasOdlyzko1977}
 J.~C.~Lagarias and A.~M.~Odlyzko,

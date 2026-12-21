@@ -3,35 +3,35 @@
 Deterministic pure standard-library verification suite for:
   Minh Khoa Pham,
   "An Affine Mirabolic Fixed-Field Sieve for the Non-CM Elliptic Artin Conjecture:
-   Exact Generation for Rank r >= 7, Level of Distribution 1/4, and Full-Density
-   Rank-1 P_2 Indices" (December 2026).
+   Exact Generation for Rank r >= 7, Level of Distribution 1/4, and Rank-1 P_2
+   Indices with the Lang-Trotter Density" (December 2026).
 
 Zero external dependencies (Python standard library only).
 Covers:
-  1. Brute-force verification of the Optimal 4-Term Rank-1 Affine Mirabolic
-     Fixed-Field Identity (W_1^opt(l) = 2l + 1 + 2/l) across EVERY element of
+  1. Brute-force verification of the Four-Term Rank-1 Affine Mirabolic
+     Fixed-Field Identity (W_1^aff(l) = 2l + 1 + 2/l) across EVERY element of
      G_{l,1}^aff = F_l^2 \rtimes GL_2(F_l) for l = 2 (24), l = 3 (432),
      l = 5 (12,000).
   2. Brute-force verification of the General Rank-r Affine Mirabolic Fixed-Field
-     Identity (W_r^opt(l) = 2l^r + 2l + 1 + (2l+2)/l^r) across EVERY element of
+     Identity (W_r^aff(l) = 2l^r + 2l + 1 + (2l+2)/l^r) across EVERY element of
      G_{l,2}^aff for l = 2 (96), l = 3 (3,888) and G_{2,3}^aff (384), verifying
      BOTH cyclic (k=1) and non-cyclic (k=2, E(F_p)[l] = (Z/l)^2) torsion cases.
   3. Brute-force verification of the Pair-Stabilizer Identity (W = 2l^2 + 2l + 1)
      for historical comparison and confirmation of the exact factor-of-l gain.
   4. Exact Mackey Fourier L1-norm computation ||1_{C_{l,1}^aff}||_{A(G_{l,1}^aff)}
-     for all primes l <= 97 (plus direct S_4 character-table check at l = 2 AND
-     direct group-element Frobenius-reciprocity + Parseval checks on G_{l,1}^aff
-     for l = 2, 3, 5, 7), confirming exact spectral excess 4*l*delta_1(l) < 4/(l-1)
-     for ALL primes l >= 2.
+     (Bellaiche's Littlewood complexity) for all primes l <= 97 (plus direct S_4
+     character-table check at l = 2 AND direct group-element Frobenius-reciprocity
+     + Parseval checks on G_{l,1}^aff for l = 2, 3, 5, 7), confirming positive
+     excess 0 < 4*l*delta_1(l) < 4/(l-1) -> 0 for ALL primes l >= 2.
   5. Zeta-accelerated 35-digit certified Decimal arithmetic (65-digit working
      precision, Euler-Maclaurin zeta(k) for k = 2..10, primes l <= 10,000,
      rigorous tail bound < 10^{-37}) for:
        - Unentangled Lang-Trotter Euler products C_r = prod_l (1 - delta_r(l))
          for ranks r = 1, 2, ..., 10;
        - Rank-threshold exponent inequalities (r >= 7 exact asymptotic, r = 1..6
-         full-density near-primitive Omega bounds, and comparison with Gupta-Murty
-         1990 r >= 18 / GRH+AHC unbridged r >= 11 and bridged r >= 10, pos. dens.
-         r >= 9 / pair-stabilizer bridge thresholds).
+         near-primitive Omega bounds with leading constant C_{E,Gamma}, and
+         comparison with Gupta-Murty 1986 Thm. 3 r >= 18 / GRH+AHC unbridged
+         r >= 11 and bridged r >= 10, pos. dens. r >= 9 / pair-stabilizer bridge).
   6. Exact empirical elliptic-curve verification on Cremona non-CM curves:
        - 37a1 (rank 1): y^2 + y = x^3 - x, P = (0, 0)
        - 389a1 (rank 2): y^2 + y = x^3 + x^2 - 2x, P1 = (-1, 1), P2 = (0, 0)
@@ -183,7 +183,7 @@ def primitive_root_mod_p(p):
 
 
 # ---------------------------------------------------------------------------
-# Section 1: Brute-Force Verification of Optimal Rank-1 Identity & Pair Identity
+# Section 1: Brute-Force Verification of Four-Term Rank-1 Identity & Pair Identity
 # ---------------------------------------------------------------------------
 def verify_rank1_identities():
     print("=== Section 1: Exhaustive Rank-1 Affine Mirabolic Identities ===")
@@ -205,14 +205,14 @@ def verify_rank1_identities():
                 in_C = 1 if (k == 2 or (k == 1 and f1 == l)) else 0
                 c_size += in_C
 
-                # 1A: Optimal 4-Term Rank-1 Identity (Weight 2l + 1 + 2/l)
-                rhs_opt = (
+                # 1A: Four-Term Rank-1 Affine Mirabolic Identity (Weight 2l + 1 + 2/l)
+                rhs_aff = (
                     Fraction(f1, l)
                     + Fraction(n_mir, l * (l - 1))
                     - Fraction(1, l)
                     - Fraction(l * ind_1, G_ord)
                 )
-                V.check(rhs_opt == in_C, f"Optimal Rank-1 mismatch at l={l}, g={g}, v={v}")
+                V.check(rhs_aff == in_C, f"Four-Term Rank-1 mismatch at l={l}, g={g}, v={v}")
 
                 # 1B: Pair-Stabilizer Rank-1 Identity (Weight 2l^2 + 2l + 1)
                 rhs_pair = (
@@ -302,8 +302,8 @@ def verify_higher_rank_identities():
                         c_noncyclic_miss += 1
                 c_size += in_C
 
-                # 2A: Optimal General Rank-r Identity
-                rhs_opt = (
+                # 2A: Six-Term General Rank-r Affine Mirabolic Identity
+                rhs_aff = (
                     Fraction(f_prod, l ** r)
                     - Fraction(1, l ** r)
                     + Fraction(n_mir, (l ** r) * (l - 1))
@@ -311,7 +311,7 @@ def verify_higher_rank_identities():
                     + Fraction(ind_HL, B_ord * (l ** r))
                     - Fraction((l ** r + l) * ind_1, G_ord)
                 )
-                V.check(rhs_opt == in_C, f"Optimal Rank-r mismatch at l={l}, r={r}, g={g}, v={vtup}")
+                V.check(rhs_aff == in_C, f"Six-Term Rank-r mismatch at l={l}, r={r}, g={g}, v={vtup}")
 
                 # 2B: Pair-Stabilizer General Rank-r Identity
                 ind_aff_r = f_vals[0] * (f_vals[0] - 1)
@@ -353,10 +353,10 @@ def verify_higher_rank_identities():
 
 
 # ---------------------------------------------------------------------------
-# Section 3: Exact Mackey Spectral Floor & Direct Group-Level Verification
+# Section 3: Exact Mackey Fourier L1-Norm & Direct Group-Level Verification
 # ---------------------------------------------------------------------------
-def verify_mackey_spectral_floor():
-    print("=== Section 3: Exact Mackey Spectral Floor & Direct Group Checks ===")
+def verify_mackey_fourier_norm():
+    print("=== Section 3: Exact Mackey Fourier L1-Norm & Direct Group Checks ===")
     # 3A: Direct character-table check on G_{2,1}^aff = S_4
     s4_sizes = [1, 6, 3, 8, 6]
     s4_in_C = [1, 1, 1, 0, 0]
@@ -682,25 +682,25 @@ def verify_constants_and_thresholds():
     for r in range(1, 19):
         alpha = Fraction(2, r + 2)
         theta_opt = Fraction(1, 4)
-        V.check((alpha < theta_opt) == (r >= 7), f"Optimal exact asymptotic threshold at r={r}")
+        V.check((alpha < theta_opt) == (r >= 7), f"Four-Term exact asymptotic threshold at r={r}")
 
         for k_cand in range(0, 10):
             if Fraction(k_cand + 1, 4) > alpha:
                 k_opt = k_cand
                 break
         if r == 1:
-            V.check(k_opt == 2, "r=1 full-density P_2")
+            V.check(k_opt == 2, "r=1 predicted-density P_2")
         elif r == 2:
-            V.check(k_opt == 2, "r=2 full-density P_2")
+            V.check(k_opt == 2, "r=2 predicted-density P_2")
         elif 3 <= r <= 6:
-            V.check(k_opt == 1, f"r={r} full-density P_1")
+            V.check(k_opt == 1, f"r={r} predicted-density P_1")
         else:
             V.check(k_opt == 0, f"r={r} exact generation")
 
-        # Historical threshold comparisons (strictly consistent unbridged vs bridged!)
-        # Gupta-Murty 1990 (GRH, theta=1/10, K_l bridge 1/8): exact r >= 18, pos dens r >= 15
-        V.check((alpha <= Fraction(1, 10)) == (r >= 18), f"Gupta-Murty GRH exact r>=18 at r={r}")
-        V.check((alpha < Fraction(1, 8)) == (r >= 15), f"Gupta-Murty GRH pos dens r>=15 at r={r}")
+        # Historical threshold comparisons (strictly consistent unbridged vs bridged)
+        # Gupta-Murty 1986 Thm. 3 (GRH, theta=1/10, K_l bridge 1/8): exact r >= 18, pos dens r >= 15
+        V.check((alpha <= Fraction(1, 10)) == (r >= 18), f"Gupta-Murty 1986 GRH exact r>=18 at r={r}")
+        V.check((alpha < Fraction(1, 8)) == (r >= 15), f"Gupta-Murty 1986 GRH pos dens r>=15 at r={r}")
         # GRH + AHC (MMS88, theta=1/6, K_l bridge 1/5):
         #   unbridged: exact r >= 11 (2/(r+2) < 1/6), rank-1 P_4 (4/6 = 2/3 fails strict!)
         #   bridged (K_l at 1/5): exact r >= 10 (2/(r+2) <= 1/6), pos dens r >= 9 (2/(r+2) < 1/5), rank-1 P_3
@@ -713,7 +713,7 @@ def verify_constants_and_thresholds():
         prop = Decimal(1) - ratio.ln()
         V.check(str(prop).startswith(expected_prefix), f"bridge prop at r={r}: {prop}")
         print(
-            f"  r={r}: pair-bridge prop = {str(prop)[:16]} -> upgraded to 1.00000000000000 (100% exact asymptotic!)"
+            f"  r={r}: pair-bridge prop = {str(prop)[:16]} -> upgraded to exact asymptotic C_{{E,Gamma}}"
         )
 
 
@@ -899,7 +899,7 @@ def verify_concrete_curves():
 def main():
     verify_rank1_identities()
     verify_higher_rank_identities()
-    verify_mackey_spectral_floor()
+    verify_mackey_fourier_norm()
     verify_constants_and_thresholds()
     verify_concrete_curves()
     print(f"\nSUMMARY: {V.passed} checks passed, {V.failed} failures.")
