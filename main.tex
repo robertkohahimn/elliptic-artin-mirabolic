@@ -6,6 +6,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{mathrsfs}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{enumitem}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
@@ -532,10 +533,12 @@ For every $x \ge 3$, let $P^-(n)$ denote the least prime factor of $n > 1$
   \item \textup{(Classical Single-Point Rank $r = 1$: Full-Density $P_2$)}
   For $\Gamma = \langle P \rangle$,
   \begin{equation}\label{eq:r1-P2}
-    \#\Bigl\{p \le x : p \nmid N_E,\; \Omega(I_P(p)) \le 2,\;
-      P^-(I_P(p)) > x^{1/4}(\log x)^{-2}\Bigr\}
-    \ge C_{E,P}\Li(x)
-      - O_{E,P}\!\left(\frac{x}{(\log x)^2 \log\log x}\right).
+    \begin{aligned}
+      \#\Bigl\{p \le x : p \nmid N_E,\; \Omega(I_P(p)) \le 2,\;
+        &P^-(I_P(p)) > x^{1/4}(\log x)^{-2}\Bigr\} \\
+      &\ge C_{E,P}\Li(x)
+        - O_{E,P}\!\left(\frac{x}{(\log x)^2 \log\log x}\right).
+    \end{aligned}
   \end{equation}
   In particular, whenever $C_{E,P} > 0$, the reduction index
   $[E(\FF_p) : \langle \bar{P} \rangle]$ has at most two prime factors (counted
@@ -544,11 +547,13 @@ For every $x \ge 3$, let $P^-(n)$ denote the least prime factor of $n > 1$
   \item \textup{(Rank $r = 2$: Full-Density $P_2$ with Narrow Semiprime Band)}
   For $r = 2$,
   \begin{equation}\label{eq:r2-P2}
-    \#\Bigl\{p \le x : p \nmid N_E,\; \Omega(I_\Gamma(p)) \le 2,\;
-      P^-(I_\Gamma(p)) > x^{1/4}(\log x)^{-2},\;
-      I_\Gamma(p) < 2 x^{1/2}(\log x)^2\Bigr\}
-    \ge C_{E,\Gamma}\Li(x)
-      - O_{E,\Gamma}\!\left(\frac{x}{(\log x)^3 \log\log x}\right).
+    \begin{aligned}
+      \#\Bigl\{p \le x : p \nmid N_E,\; \Omega(I_\Gamma(p)) \le 2,\;
+        &P^-(I_\Gamma(p)) > x^{1/4}(\log x)^{-2},\;
+        I_\Gamma(p) < 2 x^{1/2}(\log x)^2\Bigr\} \\
+      &\ge C_{E,\Gamma}\Li(x)
+        - O_{E,\Gamma}\!\left(\frac{x}{(\log x)^3 \log\log x}\right).
+    \end{aligned}
   \end{equation}
   In particular, for every prime $p$ in the set on the left-hand side
   of~\eqref{eq:r2-P2} with $\Omega(I_\Gamma(p)) = 2$, the index factors
@@ -558,11 +563,13 @@ For every $x \ge 3$, let $P^-(n)$ denote the least prime factor of $n > 1$
   \item \textup{(Ranks $r \in \{3, 4, 5, 6\}$: Full-Density $P_1$)}
   For every $r \in \{3, 4, 5, 6\}$,
   \begin{equation}\label{eq:r36-P1}
-    \#\Bigl\{p \le x : p \nmid N_E,\; \Omega(I_\Gamma(p)) \le 1,\;
-      P^-(I_\Gamma(p)) > x^{1/4}(\log x)^{-(r+2)/2},\;
-      I_\Gamma(p) < 2 x^{\frac{2}{r+2}}(\log x)^r\Bigr\}
-    \ge C_{E,\Gamma}\Li(x)
-      - O_{E,\Gamma}\!\left(\frac{x}{(\log x)^{r+1} \log\log x}\right).
+    \begin{aligned}
+      \#\Bigl\{p \le x : p \nmid N_E,\; \Omega(I_\Gamma(p)) \le 1,\;
+        &P^-(I_\Gamma(p)) > x^{1/4}(\log x)^{-(r+2)/2},\;
+        I_\Gamma(p) < 2 x^{\frac{2}{r+2}}(\log x)^r\Bigr\} \\
+      &\ge C_{E,\Gamma}\Li(x)
+        - O_{E,\Gamma}\!\left(\frac{x}{(\log x)^{r+1} \log\log x}\right).
+    \end{aligned}
   \end{equation}
   Thus, at $100\%$ full Lang--Trotter density, either $\bar{\Gamma}_p = E(\FF_p)$
   holds exactly or $[E(\FF_p) : \bar{\Gamma}_p]$ is a single prime $\ell$
@@ -624,6 +631,7 @@ GRH+AHC, and the intermediate pair-stabilizer + mirabolic-bridge baseline.
 \begin{table}[htbp]
 \centering
 \caption{Historical comparison for the non-CM Lang--Trotter elliptic Artin problem.}\label{tab:history}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 Method / Reference & Hypotheses & $W_1(\ell)$ & Level $\theta$ & Exact Asymp. & Pos.\ Dens. & Rank-$1$ $P_k$ \\
@@ -634,7 +642,8 @@ MMS88 (with $K_\ell$ bridge)~\cite{MurtyMurtySaradha1988} & GRH + \textbf{AHC} &
 Pair-Stabilizer + Bridge (\S\ref{sec:pair-comp}) & Pure ERH & $2\ell^2 + 2\ell + 1$ & $1/6$ & $r \ge 10$ & $r \ge 7$ & $P_3$ ($P_2$ at $71.2\%$) \\
 \textbf{Optimal Affine Mirabolic (this paper)} & \textbf{Pure ERH} & $\mathbf{2\ell + 1 + 2/\ell}$ & $\mathbf{1/4}$ & $\mathbf{r \ge 7}$ & $\mathbf{r \ge 7}$ & $\mathbf{P_2}$ \textbf{($100\%$ dens.)} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \begin{remark}[Relation to Bhargava's CM Breakthrough and Companion Work]\label{rem:bhargava}
@@ -2493,6 +2502,7 @@ hierarchy across all ranks $r \ge 1$.
 \begin{table}[htbp]
 \centering
 \caption{Complete pure-ERH rank hierarchy proved in Theorems~\ref{thm:exact-r7} and~\ref{thm:low-rank}.}\label{tab:rank-hierarchy}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}cccc@{}}
 \toprule
 Rank $r$ & Generic Index Bound & Full-Density Theorem ($(C_{E,\Gamma} - o(1))\Li(x)$) & Error Term \\
@@ -2505,7 +2515,8 @@ $r = 5$ & $< 2 x^{2/7}(\log x)^5$ & $\Omega(I_\Gamma(p)) \le 1$ ($P_1$: exact or
 $r = 6$ & $< 2 x^{1/4}(\log x)^6$ & $\Omega(I_\Gamma(p)) \le 1$ ($P_1$; primes in $x^{1/4 \pm o(1)}$) & $O(x/((\log x)^7\log\log x))$ \\
 $\mathbf{r \ge 7}$ & $< 2 x^{2/(r+2)}(\log x)^{r+1}$ & $\mathbf{I_\Gamma(p) = 1}$ \textbf{(EXACT ASYMPTOTIC + FIXED $m$!)} & $O(x/((\log x)^{r+1}\log\log x))$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 
@@ -2560,6 +2571,7 @@ Theorem~\ref{thm:entanglement}(b).
 \begin{table}[htbp]
 \centering
 \caption{Zeta-accelerated unentangled Euler products $C_r$ (rounded to $8$ decimal places from $35$-digit certified values) and empirical index distributions on \texttt{37a1}, \texttt{389a1}, and \texttt{5077a1} for all good primes $5 \le p \le 3{,}000$. The true Lang--Trotter constant $C_{E,\Gamma}$ of each Serre curve differs slightly from $C_r$ by the finite entanglement factor at $\{2, N_E\}$.}\label{tab:euler}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
 Curve & Rank $r$ & Good $p \le 3000$ & Unentangled $C_r$ & $I_\Gamma(p) = 1$ & Obs.\ Dens. & $\Omega(I_\Gamma) \le 1$ ($P_1$) & $\Omega(I_\Gamma) \le 2$ ($P_2$) \\
@@ -2568,7 +2580,8 @@ Curve & Rank $r$ & Good $p \le 3000$ & Unentangled $C_r$ & $I_\Gamma(p) = 1$ & O
 \texttt{389a1}  & $2$ & $427$ & $0.71747526\dots$ & $319$ & $0.7471$ & $408$ ($95.55\%$) & $424$ ($99.30\%$) \\
 \texttt{5077a1} & $3$ & $428$ & $0.86171477\dots$ & $384$ & $0.8972$ & $426$ ($99.53\%$) & $428$ ($100.00\%$) \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 The empirical data closely track the theoretical constants (the slight upward
